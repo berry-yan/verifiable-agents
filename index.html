@@ -506,12 +506,12 @@
         <span>Bairui Yan · AI Agents for Real Work</span>
       </a>
       <nav class="nav-links">
-        <a href="#architecture">3-Layer Idea</a>
-        <a href="#legal-workbench">Legal Bot 2.0</a>
+        <a href="#architecture">3-Layer Model</a>
+        <a href="#legal-workbench">Legal Agent</a>
         <a href="#scholaros">ScholarOS (EN)</a>
-        <a href="#transfer-matrix">What Carried Over</a>
+        <a href="#transfer-matrix">Pattern Matrix</a>
         <a href="#briefs">Briefs (PDF)</a>
-        <a href="#disclosures">Honesty &amp; Limits</a>
+        <a href="#disclosures">Limits &amp; Role</a>
       </nav>
     </div>
   </header>
@@ -520,10 +520,10 @@
     <!-- Hero -->
     <div class="hero">
       <div class="container">
-        <div class="eyebrow">PhD Portfolio &amp; Working Software · Dec 2026</div>
-        <h1>Making AI Agents Safe to Use in Real Work</h1>
+        <div class="eyebrow">PhD / MPhil Research Portfolio &amp; Prototypes · Dec 2026</div>
+        <h1>Verifiable LLM Agents for High-Accountability Knowledge Work</h1>
         <p class="hero-subtitle">
-          Most people in serious jobs—solo lawyers, researchers, accountants—cannot trust a standard AI chatbot because it makes up quotes, silently rewrites drafts, and cannot be held accountable. On the other hand, open-source agent tools are built for programmers. Over the past seven months, I built two real working tools (for law and academic research) to study a simpler design: <strong>one shared safety base + plug-in industry packs</strong>, so anyone can set up a reliable AI tool for their job without writing code.
+          In professions like law, academic research, and accounting, standard chatbots fabricate citations, overwrite drafts silently, and cannot take legal responsibility—while developer agent runners require terminal and YAML configuration. Over the past seven months, I built two domain prototypes (for law and academic research) to investigate a modular separation: <strong>thin deterministic verification layers + profession-level Industry Packs</strong> sitting above swappable frontier models and harnesses.
         </p>
         <div class="hero-meta">
           <span><strong>Bairui Yan</strong></span>
@@ -532,28 +532,28 @@
           <span>Contact: <a href="mailto:u5785355@live.warwick.ac.uk" style="color: var(--accent);">u5785355@live.warwick.ac.uk</a></span>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#legal-workbench">See the Working Software</a>
+          <a class="btn btn-primary" href="#legal-workbench">Inspect Prototype Screenshots</a>
           <a class="btn btn-secondary" href="briefs/Academic_CV_Bairui_Yan_PhD.pdf" target="_blank">Academic CV (PDF) ↗</a>
-          <a class="btn btn-secondary" href="#architecture">How the 3 Layers Work</a>
+          <a class="btn btn-secondary" href="#architecture">3-Layer Architecture</a>
           <a class="btn btn-secondary" href="#briefs">2-Page Research Briefs (PDF)</a>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-num">~95 Builds</div>
-            <div class="kpi-label"><strong>Legal Bot 2.0</strong> (WeChat, iOS &amp; Desktop) — tested by a real practising lawyer</div>
+            <div class="kpi-num">0 / 320</div>
+            <div class="kpi-label">Fabricated citations across 15 verified test reports (vs. <strong>12/21 = 57%</strong> by bare DeepSeek on a medical review)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-num">27 Rounds</div>
-            <div class="kpi-label"><strong>ScholarOS (EN)</strong> test rounds + an 8-tool verification plugin experiment</div>
+            <div class="kpi-num">9 / 27</div>
+            <div class="kpi-label">Sources unread in full text inside a web-search frontier-model draft that won <strong>12/12</strong> blind fluency tests</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-num">143 / 0</div>
-            <div class="kpi-label">Word-for-word PDF quotes checked automatically with zero broken citations in the pilot</div>
+            <div class="kpi-num">9 / 15</div>
+            <div class="kpi-label">Source misreadings traced to mid-sentence cuts (43/142 excerpts); whole-sentence context cut breaks 969 → 0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-num">300+ Vouchers</div>
-            <div class="kpi-label">Hands-on audit &amp; due-diligence background for my next field: <strong>Accounting &amp; Audit</strong></div>
+            <div class="kpi-num">46,094</div>
+            <div class="kpi-label">Chinese A-share firm-years analysed in Stata (Durham dissertation), grounding Field #3: <strong>Accounting &amp; Audit</strong></div>
           </div>
         </div>
       </div>
@@ -562,62 +562,62 @@
     <!-- Section 1: The 3-Layer Idea -->
     <section id="architecture">
       <div class="container">
-        <div class="section-tag">01 · Core Research Idea</div>
-        <h2>One Shared Safety Base → Industry Rules First → Personal or Company Settings</h2>
+        <div class="section-tag">01 · Conceptual Architecture</div>
+        <h2>Shared Safety Base → Industry Pack → Personal or Firm Overlay</h2>
         <p class="section-lead">
-          You do not need to be a big company to need reliable AI—and you should not have to rebuild safety checks from scratch for every person or firm. <strong>About 80% of the rules in a job (like citing real sources, keeping client files private, and checking formats) belong to the whole industry.</strong> Click each layer below to see how it works in plain terms.
+          Existing AI deployment work often jumps straight from general chatbots to bespoke enterprise IT. I hypothesize that a substantial share of evidentiary, privacy, and compliance norms belongs at an intermediate <strong>profession/industry layer</strong> shared by solo practitioners and large firms alike—and quantifying how much effort this modular separation saves is a central research question. Click each layer below.
         </p>
 
         <div class="arch-layout">
           <div class="arch-stack" role="tablist" aria-label="Architecture layers">
             <div class="arch-layer" data-layer="layer2" tabindex="0">
               <div class="layer-header">
-                <span class="layer-title">Personal or Company Settings</span>
+                <span class="layer-title">Personal or Firm Overlay</span>
                 <span class="layer-badge slate">Layer 2 · Optional</span>
               </div>
-              <div class="layer-sub">Extra tweaks on top: a solo worker adds their own templates; a company adds manager sign-offs and private files.</div>
+              <div class="layer-sub">Lightweight tailoring on top: a solo practitioner sets personal templates; a firm adds review sign-off chains and private libraries.</div>
               <div class="layer-pills">
-                <span class="pill">Personal Habits</span>
-                <span class="pill">Company Sign-Offs</span>
+                <span class="pill">Personal Templates</span>
+                <span class="pill">Firm Sign-Off Chains</span>
                 <span class="pill">Private Files</span>
               </div>
             </div>
 
             <div class="arch-layer active" data-layer="layer1" tabindex="0">
               <div class="layer-header">
-                <span class="layer-title">Industry Pack (Start With the Profession)</span>
-                <span class="layer-badge amber">Layer 1 · Plug-in Pack</span>
+                <span class="layer-title">Industry Pack (Profession-Level Rules)</span>
+                <span class="layer-badge amber">Layer 1 · Domain Pack</span>
               </div>
-              <div class="layer-sub">Plug this onto the base layer, and <strong>any individual lawyer, researcher, or accountant</strong> gets a working agent without coding.</div>
+              <div class="layer-sub">Licensed data connectors, domain risk checks, and practitioner-gated skill templates—designed so solo workers and firms share the same baseline.</div>
               <div class="layer-pills">
-                <span class="pill">Law (Built)</span>
-                <span class="pill">Academic Research (Built)</span>
-                <span class="pill">Accounting &amp; Audit (Next)</span>
+                <span class="pill">Law (Prototype 1)</span>
+                <span class="pill">Academic Research (Prototype 2)</span>
+                <span class="pill">Accounting &amp; Audit (Planned)</span>
               </div>
             </div>
 
             <div class="arch-layer" data-layer="layer0" tabindex="0">
               <div class="layer-header">
-                <span class="layer-title">Shared Safety Base (Same for Every Job)</span>
-                <span class="layer-badge emerald">Layer 0 · Reusable Core</span>
+                <span class="layer-title">Shared Safety &amp; Interaction Core</span>
+                <span class="layer-badge emerald">Layer 0 · Cross-Domain Core</span>
               </div>
-              <div class="layer-sub">Fixes the <strong>6 things AI models cannot promise on their own</strong>—reused across industries so you do not rebuild ~70–80% of the work.</div>
+              <div class="layer-sub">Separates <strong>deterministic code checks</strong> (verbatim quote match, action locks, tamper-evident log, isolation) from <strong>interaction controls</strong> (locked diffs, selective HITL stops, thin UI).</div>
               <div class="layer-pills">
-                <span class="pill">Real Quotes Check</span>
-                <span class="pill">Action Lock</span>
-                <span class="pill">No Silent Overwrites</span>
-                <span class="pill">Private Folders</span>
-                <span class="pill">Key Human Stops</span>
-                <span class="pill">Simple App Shell</span>
+                <span class="pill">Quote Verification</span>
+                <span class="pill">Action Locks</span>
+                <span class="pill">Tamper-Evident Log</span>
+                <span class="pill">Matter Isolation</span>
+                <span class="pill">Selective HITL</span>
+                <span class="pill">Non-Coder UI (Planned)</span>
               </div>
             </div>
 
             <div class="arch-layer runtime-layer" data-layer="runtime" tabindex="0">
               <div class="layer-header">
-                <span class="layer-title">Swappable AI Models &amp; Developer Runners</span>
-                <span class="layer-badge">Under the Hood</span>
+                <span class="layer-title">Swappable Execution Harnesses &amp; Frontier Models</span>
+                <span class="layer-badge">Execution Layer</span>
               </div>
-              <div class="layer-sub">Developer tools like <code>DeepSeek Harness (dsh)</code>, Claude Code, or MCP + whichever frontier AI model is best this year.</div>
+              <div class="layer-sub">Developer runtimes such as <code>DeepSeek Harness (dsh)</code>, Claude Code, Codex, or MCP hosts paired with frontier LLMs.</div>
               <div class="layer-pills">
                 <span class="pill">DeepSeek Harness (dsh)</span>
                 <span class="pill">MCP</span>
@@ -629,41 +629,41 @@
           <div class="arch-detail-panel" id="arch-detail"></div>
         </div>
 
-        <!-- Plain-English Comparison with DeepSeek Harness -->
+        <!-- Balanced Architectural Comparison with DeepSeek Harness -->
         <div class="compare-box">
           <div class="compare-head">
-            <h3>How Is This Different From DeepSeek Harness (<code>dsh</code>) or Claude Code?</h3>
-            <span>Different Layers — Built to Work Together</span>
+            <h3>Architectural Trade-Offs: Developer Harnesses (<code>dsh</code>, Claude Code) vs. Verification Layers</h3>
+            <span>Complementary Layers — Each Has Trade-Offs</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th style="width: 18%;">Question</th>
-                  <th style="width: 41%;">Developer Tools (<code>DeepSeek Harness dsh</code>, Claude Code)</th>
-                  <th style="width: 41%;">My Approach (Shared Safety Base + Industry Packs)</th>
+                  <th style="width: 18%;">Dimension</th>
+                  <th style="width: 41%;">Developer Execution Harnesses (<code>dsh</code>, Claude Code, MCP)</th>
+                  <th style="width: 41%;">Proposed Verification &amp; Industry Layer (Above the Harness)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>What problem does it solve?</strong></td>
-                  <td>Helps programmers <strong>run an agent</strong>: loop tools, save token costs, and hot-swap code plugins.</td>
-                  <td>Helps regular workers <strong>deliver safe, checkable work</strong>: no fake citations, no surprise edits, clear records if anything goes wrong.</td>
+                  <td><strong>Primary strength</strong></td>
+                  <td>Fast tool-loop execution, prompt-cache efficiency, high flexibility, and rapid power-user iteration.</td>
+                  <td>Deterministic citation grounding, code-enforced action locks, tamper-evident logs, and matter isolation.</td>
                 </tr>
                 <tr>
-                  <td><strong>Who can actually use it?</strong></td>
-                  <td>People who know how to code, use a terminal, and edit config files (like <code>cordis.patch.yml</code>).</td>
-                  <td><strong>Anyone in a supported job</strong>—from an older solo lawyer who never writes code to a full firm.</td>
+                  <td><strong>Target user</strong></td>
+                  <td>Developers comfortable with terminals, API keys, and config files (e.g., <code>cordis.patch.yml</code>).</td>
+                  <td>Non-technical practitioners (solo lawyers, researchers, accountants) via a simplified interface (zero-code assembly UI is planned PhD work).</td>
                 </tr>
                 <tr>
-                  <td><strong>How safe is it by default?</strong></td>
-                  <td>Built for developers experimenting on their own laptop; plugins often ask for broad file and shell access.</td>
-                  <td>Built on strict "check first" rules: isolated folders per case, one-click wipe, hard blocks on risky clicks/deletes, and locked draft history.</td>
+                  <td><strong>Known trade-offs &amp; risks</strong></td>
+                  <td>Broad tool permissions expose agents to indirect prompt injection; no built-in citation or domain verification.</td>
+                  <td>Adds latency, maintenance overhead for external APIs, and risk of over-constraining models or inducing alert fatigue if checkpoints are poorly placed.</td>
                 </tr>
                 <tr>
-                  <td><strong>Does it know industry rules?</strong></td>
-                  <td>No—every user has to hunt for random plugins and stitch together their own checks.</td>
-                  <td>Yes—experts sign off on shared <strong>Industry Packs</strong> (Law, Research, Accounting) that anyone can drop in and trust.</td>
+                  <td><strong>How they fit together</strong></td>
+                  <td>Provides replaceable runtime plumbing and frontier-model reasoning underneath.</td>
+                  <td>Sits cleanly on top as a thin verification plugin so frontier models handle reasoning while code enforces verifiable invariants.</td>
                 </tr>
               </tbody>
             </table>
@@ -672,25 +672,25 @@
       </div>
     </section>
 
-    <!-- Section 2: Legal Bot 2.0 -->
+    <!-- Section 2: Legal Agent Workbench -->
     <section id="legal-workbench">
       <div class="container">
-        <div class="section-tag">02 · Working System 1 (Law · May–Nov 2026)</div>
-        <h2>Legal Bot 2.0 — A Safe Multi-Bot Workbench for Practising Lawyers (~95+ Builds)</h2>
+        <div class="section-tag">02 · Prototype 1 (Law · May–Nov 2026 · Sole Developer, AI-Assisted)</div>
+        <h2>Legal Agent Workbench (<code>法律 Agent</code>) — Field-Tested With One Practising Lawyer</h2>
         <p class="section-lead">
-          Started as a WeChat Mini Program, grew into an iOS app, and became a local desktop workspace tested by a real Chinese lawyer (7 role-based bots, 48 vetted legal skills). Every screenshot below uses <strong>fake test cases—zero real client data</strong>. Click any image to zoom in.
+          Iterated across WeChat Mini Program, native iOS (SwiftUI), and a local Mac/Windows desktop workspace with one practising Chinese lawyer (informal practitioner testing prior to formal ethics-approved studies). All screenshots use <strong>synthetic test cases—zero real client data</strong>—with numbered English callout legends below each frame. Click any screenshot to zoom.
         </p>
 
         <div class="showcase-tabs" id="legal-tabs">
-          <button class="tab-btn active" data-idx="0">1. Bot Team &amp; Human Handoff</button>
-          <button class="tab-btn" data-idx="1">2. Clickable Evidence &amp; File Check</button>
-          <button class="tab-btn" data-idx="2">3. Pick-and-Choose Draft Edits</button>
-          <button class="tab-btn" data-idx="3">4. Ask-Before-Reading Lock</button>
+          <button class="tab-btn active" data-idx="0">1. Role Bots &amp; Tick-Box Diffs</button>
+          <button class="tab-btn" data-idx="1">2. One-Time Cross-Case Approval</button>
+          <button class="tab-btn" data-idx="2">3. Licensed FaRui Retrieval Guard</button>
+          <button class="tab-btn" data-idx="3">4. File Fingerprint &amp; Index Block</button>
         </div>
 
         <div class="viewer-grid">
           <div class="screenshot-frame" id="legal-frame" title="Click to zoom">
-            <img id="legal-img" src="assets/legal-bot-handoff.png" alt="Legal Bot 2.0 multi-bot team handoff" />
+            <img id="legal-img" src="assets/legal-agent-diff.png" alt="Legal Agent Workbench tick-box diff and role bots" />
             <span class="zoom-hint">Click to zoom ↗</span>
           </div>
           <div class="caption-card" id="legal-caption"></div>
@@ -701,79 +701,82 @@
     <!-- Section 3: ScholarOS (English Edition) -->
     <section id="scholaros">
       <div class="container">
-        <div class="section-tag">03 · Working System 2 (Academic Research · English UI · Oct–Dec 2026)</div>
-        <h2>ScholarOS (English Edition): Checking Quotes, Sources, and Over-Claims</h2>
+        <div class="section-tag">03 · Prototype 2 (Academic Research · English UI · Oct–Dec 2026)</div>
+        <h2>ScholarOS (English Edition): Citation Verification Testbed &amp; 8-Tool MCP Plugin</h2>
         <p class="section-lead">
-          To test whether the same safety rules work outside law, I moved them into English academic writing and citation checking. All screenshots show the <strong>full English interface</strong>. <em>Personal research project only—never used for my own graded university work.</em>
+          Started as an end-to-end grounded-drafting prototype and refactored into a thin <strong>8-tool MCP verification plugin</strong> to test which verification patterns transfer outside law. Evaluated offline on past public and course prompts solely as an experimental benchmark; no generated output was ever submitted. Click any screenshot to zoom.
         </p>
 
         <div class="showcase-tabs" id="scholar-tabs">
-          <button class="tab-btn active" data-idx="0">1. Linked Quotes &amp; Suggested Edits</button>
-          <button class="tab-btn" data-idx="1">2. Catching Over-Claims &amp; Spot-Checks</button>
-          <button class="tab-btn" data-idx="2">3. Source &amp; Retraction Warnings</button>
+          <button class="tab-btn active" data-idx="0">1. Verbatim [E#] Anchors &amp; Proposed Edits</button>
+          <button class="tab-btn" data-idx="1">2. Over-Claim Audits &amp; Source Risk Flags</button>
         </div>
 
         <div class="viewer-grid">
           <div class="screenshot-frame" id="scholar-frame" title="Click to zoom">
-            <img id="scholar-img" src="assets/scholar-en-proposals.jpg" alt="ScholarOS English interface with linked quotes" />
+            <img id="scholar-img" src="assets/scholar-en-proposals.png" alt="ScholarOS English interface with verbatim quote anchors and revision proposal card" />
             <span class="zoom-hint">Click to zoom ↗</span>
           </div>
           <div class="caption-card" id="scholar-caption"></div>
         </div>
 
-        <!-- Pilot Experiment Card -->
+        <!-- Empirical Trade-Off Panel -->
         <div class="ablation-grid">
           <div class="ablation-card">
             <h4>
-              <span>Version 1: Heavy 7-Step Pipeline (26 Test Rounds)</span>
-              <span class="rtag">Earlier Setup</span>
+              <span>Finding 1: Deterministic Checks Eliminate Citation Fabrication</span>
+              <span class="rtag green">Verified Logs</span>
             </h4>
             <p style="font-size: 0.87rem; color: var(--ink-secondary);">
-              A strict 7-stage standalone app packed with detailed writing rules. Across 26 rounds of blind grading, scores got stuck around 59–66, and line-by-line checks still found <strong>7–10 subtle source misreadings in every 30–46 cited sentences</strong>.
+              Across <strong>15 test reports (320 total cited sources)</strong>, ScholarOS's full-text verification layer kept fabricated citations at <strong>0 / 320</strong>. By contrast, prompting bare DeepSeek directly on a systematic medical review benchmark resulted in <strong>12 of 21 included studies fabricated (57%)</strong>.
             </p>
             <div class="metric-bar-wrap">
-              <div class="metric-row"><span>Pilot Task Blind Score</span><span>59.33 / 100</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 59.33%;"></div></div>
+              <div class="metric-row"><span>Bare DeepSeek Medical Review (Fabricated Studies)</span><span>57% (12/21)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 57%; background: #b45309;"></div></div>
             </div>
-            <p style="font-size: 0.82rem; color: var(--ink-muted);">What went wrong: too many rigid workflow rules actually got in the way of a strong AI model.</p>
+            <div class="metric-bar-wrap" style="margin-top: 8px;">
+              <div class="metric-row"><span>Verified Pipeline Across 15 Reports (Fabricated Citations)</span><span>0% (0/320)</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width: 2%;"></div></div>
+            </div>
           </div>
 
           <div class="ablation-card highlight">
             <h4>
-              <span>Version 2: Light 8-Tool Checker Plugin + Human Gate</span>
-              <span class="rtag green">Early Pilot (+8 pts)</span>
+              <span>Finding 2: The Fluency vs. Verifiability Trade-Off</span>
+              <span class="rtag blue">12/12 Blind Comparisons</span>
             </h4>
             <p style="font-size: 0.87rem; color: var(--ink-secondary);">
-              I threw away the heavy 7-step pipeline and kept <strong>only 8 strict checking tools</strong> (reading full PDFs, matching exact <code>[E#]</code> quotes, checking Crossref/OpenAlex, and pausing for human approval before outlining) on the exact same 14 PDFs.
+              On law and agriculture test briefs, a frontier model with web search beat the heavy multi-step pipeline in <strong>12/12 blind pairwise comparisons</strong> (by ~10 marks, in ~15 min vs. ~3 hr), because strict workflow rules blocked primary case/commercial sources. Yet auditing its law draft exposed hidden integrity failures missed by blind graders:
             </p>
-            <div class="metric-bar-wrap">
-              <div class="metric-row"><span>Pilot Task Blind Score (143 / 143 Exact Quotes Passed)</span><span>67.33 / 100</span></div>
-              <div class="bar-track"><div class="bar-fill green" style="width: 67.33%;"></div></div>
-            </div>
-            <p style="font-size: 0.82rem; color: var(--emerald);">Big takeaway: let software enforce hard facts and safety checks, and leave the thinking to the AI model and the human.</p>
+            <ul style="font-size: 0.84rem; color: var(--ink-secondary); margin: 8px 0 6px 18px;">
+              <li><strong>9 of 27 cited sources</strong> never read in full text (8/16 academic sources read only by abstract/blurb);</li>
+              <li><strong>1 invented article number</strong>, <strong>1 page mismatch</strong>, and <strong>9 over-claimed sentences</strong>;</li>
+              <li>Separately (r19–r21), <strong>43/142 mid-sentence excerpt cuts</strong> caused <strong>9/15 misreadings</strong>; adding whole-sentence boundaries + neighbour context cut breaks 969 → 0.</li>
+            </ul>
+            <p style="font-size: 0.82rem; color: var(--emerald);">Architectural takeaway: rigid pipelines over-constrain reasoning, whereas raw models hide source errors—motivating a thin <strong>8-tool MCP verification plugin</strong>.</p>
           </div>
         </div>
 
         <div class="caveat-box">
-          <strong>Honest Limit &amp; Next Test:</strong> That +8-point jump is only an early single-task pilot (<code>N=1</code>, using AI graders from the same model family). It is a strong clue, not final proof. For my MSc dissertation and PhD Year 1, I plan to run a proper controlled test across multiple tasks using the <strong>same AI model</strong> in all arms, judged by <strong>different model families and real human experts</strong> (lawyers, academic markers, and accountants).
+          <strong>Methodological Limits &amp; Next Study:</strong> All comparisons above used different underlying models across arms and relied on LLM graders without human domain markers; an experimental internal AI-text detector also measured near-random accuracy (<code>AUC 0.39–0.47</code>) and was removed. My planned MSc dissertation and PhD Year 1 study addresses these confounds directly via a <strong>same-model 3-arm controlled benchmark</strong> (raw harness vs. heavy pipeline vs. thin verification plugin) evaluated by cross-family judges and <strong>human domain experts</strong>.
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Transfer Matrix -->
+    <!-- Section 4: Cross-Domain Pattern Matrix -->
     <section id="transfer-matrix">
       <div class="container">
-        <div class="section-tag">04 · Cross-Field Findings</div>
-        <h2>What Carried Over From Law to Research—and How It Fits Accounting Next</h2>
+        <div class="section-tag">04 · Cross-Domain Pattern Analysis</div>
+        <h2>Design Patterns Carried Over Across Two Independent Codebases</h2>
         <p class="section-lead">
-          Building two real systems showed a clear split: the safety rules stayed almost identical, while the data sources and domain checks had to be swapped out. Use the filters below to compare all three fields.
+          Legal Agent Workbench and ScholarOS were built as <strong>separate codebases</strong>. Comparing them distinguishes which safety and interaction <em>design patterns</em> carried over directly versus what had to be rebuilt per domain—setting up an empirical reuse test when extending into Accounting &amp; Audit.
         </p>
 
         <div class="filter-row" id="matrix-filters">
-          <button class="tab-btn active" data-filter="all">All 8 Parts</button>
-          <button class="tab-btn" data-filter="direct">Reused Directly (4)</button>
-          <button class="tab-btn" data-filter="partial">Same Idea, Adjusted (2)</button>
-          <button class="tab-btn" data-filter="rebuilt">Swapped Per Industry (2)</button>
+          <button class="tab-btn active" data-filter="all">All 8 Patterns</button>
+          <button class="tab-btn" data-filter="direct">Pattern Carried Over (4)</button>
+          <button class="tab-btn" data-filter="partial">Distinct / Rebuilt Core (2)</button>
+          <button class="tab-btn" data-filter="rebuilt">Domain Pack &amp; Shift (2)</button>
         </div>
 
         <div class="compare-box" style="margin-top: 0;">
@@ -781,69 +784,69 @@
             <table id="transfer-table">
               <thead>
                 <tr>
-                  <th style="width: 19%;">Building Block</th>
-                  <th style="width: 22%;">Law (Built)</th>
-                  <th style="width: 22%;">Research (Built)</th>
-                  <th style="width: 22%;">Accounting &amp; Audit (Next)</th>
-                  <th style="width: 15%;">Reused?</th>
+                  <th style="width: 19%;">Mechanism</th>
+                  <th style="width: 22%;">Law (Prototype 1)</th>
+                  <th style="width: 22%;">Academic Research (Prototype 2)</th>
+                  <th style="width: 22%;">Accounting &amp; Audit (Planned)</th>
+                  <th style="width: 15%;">Transfer Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr data-cat="direct">
-                  <td><strong>Key Human Checkpoints</strong></td>
-                  <td>Stops for lawyer sign-off before big steps</td>
-                  <td>Stops for user approval of scope, sources &amp; outline</td>
-                  <td>Stops for auditor review on materiality &amp; flags</td>
-                  <td><span class="status-chip status-direct">Direct · Base</span></td>
+                  <td><strong>Selective HITL Gates</strong></td>
+                  <td>Explicit lawyer sign-off before irreversible exports/reads</td>
+                  <td>Mandatory author check on scope, sources &amp; outline</td>
+                  <td>Auditor review gates on materiality &amp; anomalies</td>
+                  <td><span class="status-chip status-direct">Pattern Carried Over</span></td>
                 </tr>
                 <tr data-cat="direct">
-                  <td><strong>Locked Drafts &amp; Diffs</strong></td>
-                  <td>Keeps old drafts; tick only the edits you want</td>
-                  <td>Never overwrites drafts; AI suggests paragraph changes</td>
-                  <td>Locked audit workpapers; traceable adjustment notes</td>
-                  <td><span class="status-chip status-direct">Direct · Base</span></td>
+                  <td><strong>Non-Destructive Diffs</strong></td>
+                  <td>Locked base v1 + tick-box line-by-line diff accept</td>
+                  <td>Immutable draft versions + paragraph proposal cards</td>
+                  <td>Locked audit workpapers + traceable adjustments</td>
+                  <td><span class="status-chip status-direct">Pattern Carried Over</span></td>
                 </tr>
                 <tr data-cat="direct">
-                  <td><strong>Risky Action Lock</strong></td>
-                  <td>Asks once per action; blocks logins, sends &amp; deletes</td>
-                  <td>Same strict action and export locks</td>
+                  <td><strong>Risky-Action Locks</strong></td>
+                  <td>One-time cross-case card; blocks logins/deletes/payments</td>
+                  <td>Code-level export &amp; tool-permission guards</td>
                   <td>Read-only ledger mode; blocks unapproved postings</td>
-                  <td><span class="status-chip status-direct">Direct · Base</span></td>
+                  <td><span class="status-chip status-direct">Pattern Carried Over</span></td>
                 </tr>
                 <tr data-cat="direct">
-                  <td><strong>Private Folders &amp; Logs</strong></td>
-                  <td>Separate folder per case, one-click wipe, idle timeouts</td>
-                  <td>Tamper-proof log showing every human and AI step</td>
-                  <td>Isolated client audit vault &amp; COSO review trail</td>
-                  <td><span class="status-chip status-direct">Direct · Base</span></td>
+                  <td><strong>Per-Matter Isolation</strong></td>
+                  <td>Isolated local folder per case + SHA integrity check</td>
+                  <td>Per-project workspace &amp; decoupled source store</td>
+                  <td>Isolated client vault per audit engagement</td>
+                  <td><span class="status-chip status-direct">Pattern Carried Over</span></td>
                 </tr>
                 <tr data-cat="partial">
-                  <td><strong>Exact Source Anchors</strong></td>
-                  <td>File name + page + "page to be verified" if unclear</td>
-                  <td>Word-for-word <code>[E#]</code> quote + printed page number</td>
-                  <td>Voucher/invoice ID + exact amount cross-check</td>
-                  <td><span class="status-chip status-partial">Adjusted</span></td>
+                  <td><strong>Audit Log &amp; Liveness</strong></td>
+                  <td>8-min inactivity timeout (replacing brittle 15-min cap)</td>
+                  <td>Hash-chained <strong>tamper-evident</strong> provenance log</td>
+                  <td>Combined tamper-evident COSO review log + liveness</td>
+                  <td><span class="status-chip status-partial">Distinct Mechanisms</span></td>
                 </tr>
                 <tr data-cat="partial">
-                  <td><strong>Multiple Bot Roles</strong></td>
-                  <td>7 legal bots (facts, cross-exam, offense/defense, risk)</td>
-                  <td>Separate planning, theory &amp; method critique passes</td>
-                  <td>Draft preparer vs. skeptical audit reviewer</td>
-                  <td><span class="status-chip status-partial">New Roles</span></td>
+                  <td><strong>Primary-Source Checks</strong></td>
+                  <td>SHA file fingerprint + licensed FaRui card (missing case no. blank)</td>
+                  <td>Whole-sentence <code>[E#]</code> match + Crossref/OpenAlex flags</td>
+                  <td>Voucher/invoice ID + amount &amp; statement cross-check</td>
+                  <td><span class="status-chip status-partial">Rebuilt per Domain</span></td>
                 </tr>
                 <tr data-cat="rebuilt">
-                  <td><strong>Trusted Data Sources</strong></td>
-                  <td>Licensed Alibaba Cloud FaRui case search + OCR files</td>
-                  <td>OpenAlex, Crossref, Europe PMC &amp; library PDFs</td>
-                  <td>IFRS/GAAP rules, ERP ledgers &amp; bank confirmations</td>
-                  <td><span class="status-chip status-rebuilt">Industry Pack</span></td>
+                  <td><strong>Domain Data &amp; Formats</strong></td>
+                  <td>Alibaba Cloud FaRui API; Chinese pleading formats</td>
+                  <td>OpenAlex, Crossref, Europe PMC; Harvard/APA checks</td>
+                  <td>IFRS/GAAP rules, ledgers &amp; bank confirmations</td>
+                  <td><span class="status-chip status-rebuilt">Industry Pack (L1)</span></td>
                 </tr>
                 <tr data-cat="rebuilt">
-                  <td><strong>Output Rules &amp; Main Risk</strong></td>
-                  <td>Chinese court pleading style; client/court liability</td>
-                  <td>Harvard/APA referencing; academic integrity &amp; retractions</td>
-                  <td>Audit memos &amp; statutory reports; misstatement risk</td>
-                  <td><span class="status-chip status-rebuilt">Industry Pack</span></td>
+                  <td><strong>Skill &amp; Plugin Governance</strong></td>
+                  <td>Cryptographic digest + lawyer sign-off release gate</td>
+                  <td>Refactored rigid 7-step app → thin 8-tool MCP plugin</td>
+                  <td>Accountant-vetted COSO/vouching skill pack</td>
+                  <td><span class="status-chip status-rebuilt">Architectural Shift</span></td>
                 </tr>
               </tbody>
             </table>
@@ -855,66 +858,64 @@
     <!-- Section 5: Research Briefs -->
     <section id="briefs">
       <div class="container">
-        <div class="section-tag">05 · Short 2-Page Research Briefs (PDF)</div>
-        <h2>Three Ways to Read This Work (By Department)</h2>
+        <div class="section-tag">05 · Research Briefs (2-Page PDFs With Verified References)</div>
+        <h2>Research Focus Summaries</h2>
         <p class="section-lead">
-          Depending on whether your group sits in Business/IS, HCI, or Software Engineering, each 2-page PDF below focuses on the questions and evaluation methods most relevant to your field.
+          Each concise 2-page brief outlines the research motivation, empirical prototype findings, references, and planned controlled evaluation from a specific disciplinary lens.
         </p>
 
         <div class="briefs-grid">
           <div class="brief-card">
             <div>
-              <div class="rtag blue" style="margin-bottom: 10px;">Track A · Business School &amp; IS</div>
-              <h3>Design Science, Industry Rules &amp; Accounting Extension</h3>
-              <p>Focuses on why industry-level rules sit between general models and company IT, how Design Science Research tests this across Law, Research, and Accounting, and how it shapes professional judgement.</p>
+              <div class="rtag blue" style="margin-bottom: 10px;">Information Systems, DSR &amp; Accounting</div>
+              <h3>Modular Verification Layers &amp; Professional Judgement</h3>
+              <p>Examines the profession/industry governance layer through Design Science Research, modular platform theory, and accounting professional skepticism across Law, Research, and Accounting.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackA_IS_DSR.pdf" target="_blank">Open Track A Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackA_IS_DSR.pdf" target="_blank">Open IS &amp; Accounting Brief (PDF) ↗</a>
           </div>
 
           <div class="brief-card">
             <div>
-              <div class="rtag" style="margin-bottom: 10px;">Track B · HCI &amp; Human-AI</div>
-              <h3>Tools for Non-Coders, Catching Drift &amp; Avoiding Click Fatigue</h3>
-              <p>Focuses on helping non-technical and older practitioners set up safe AI tools, catching subtle quote/meaning drift, and placing human checkpoints where people actually pay attention.</p>
+              <div class="rtag" style="margin-bottom: 10px;">HCI &amp; End-User Development</div>
+              <h3>Appropriate Reliance, Evidence Drift &amp; Alert Fatigue</h3>
+              <p>Examines non-programmer agent configuration, cognitive forcing vs. alert fatigue, and interactive evidence audits for surfacing subtle over-claims without inducing overreliance.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackB_HCI_EUD.pdf" target="_blank">Open Track B Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackB_HCI_EUD.pdf" target="_blank">Open HCI &amp; EUD Brief (PDF) ↗</a>
           </div>
 
           <div class="brief-card">
             <div>
-              <div class="rtag green" style="margin-bottom: 10px;">Track C · SE × HCI &amp; Systems</div>
-              <h3>Developer Runners vs. Thin Safety Checkers</h3>
-              <p>Focuses on keeping safety/checking code thin and separate from developer runners like <code>dsh</code>, why heavy multi-step pipelines age poorly, and the 3-arm controlled benchmark plan.</p>
+              <div class="rtag green" style="margin-bottom: 10px;">Agent Systems &amp; Verification</div>
+              <h3>Execution Harnesses vs. Thin Deterministic Checkers</h3>
+              <p>Examines separating swappable developer harnesses (<code>dsh</code>, MCP) from thin deterministic verification plugins, and specifies a same-model 3-arm controlled ablation benchmark.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackC_SE_Architecture.pdf" target="_blank">Open Track C Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackC_SE_Architecture.pdf" target="_blank">Open Systems Brief (PDF) ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Honesty & Limits -->
+    <!-- Section 6: Methodological Honesty & Limitations -->
     <section id="disclosures">
       <div class="container">
-        <div class="section-tag">06 · Honesty, Authorship &amp; Privacy</div>
-        <h2>What I Did Myself—and Clear Boundaries</h2>
+        <div class="section-tag">06 · Role Disclosure, Ethics &amp; Current Limitations</div>
+        <h2>Transparent Scope &amp; Open Limitations</h2>
         <div class="disclosure-grid">
           <div class="info-panel">
-            <h3>AI Wrote Most of the Code; I Owned the Design &amp; Testing</h3>
-            <p>
-              My degree is in Accounting &amp; Finance, not Computer Science. I directed AI coding tools (<strong>Codex</strong> for Legal Bot; <strong>Claude Code</strong> for ScholarOS) to write the code, while I personally made every product, architecture, and testing decision across hundreds of logged iterations:
-            </p>
+            <h3>Role &amp; Technical Skill Boundaries</h3>
             <ul>
-              <li>Repeated one strict rule in both projects: <em>fix the general system, never add hacky rules for one test case</em>.</li>
-              <li>Stopped duplicating features the underlying runner already handled well, and stripped ScholarOS down to a thin 8-tool checker.</li>
-              <li>Changed timeouts from a rigid 15-minute cutoff to an 8-minute "no activity" check, and flipped Legal Bot from tiny edit hints to full drafts with tick-box diffs after seeing what slowed lawyers down.</li>
+              <li><strong>Sole developer (AI-assisted):</strong> My formal training is in Accounting &amp; Finance (including empirical econometrics in Stata on 46,094 firm-years). I directed Codex and Claude Code to write most implementation code while personally owning architecture, safety invariants, failure analysis, and evaluation.</li>
+              <li><strong>Design-pattern transfer, not shared code:</strong> Both prototypes were implemented as separate codebases; packaging Layer 0 as a genuinely reusable library and measuring engineering reuse is planned MSc/PhD work.</li>
+              <li><strong>End-user assembly UI not yet built:</strong> The zero-code interface for snapping an Industry Pack onto Layer 0 is a proposed HCI build-and-evaluate study rather than an already completed feature.</li>
             </ul>
           </div>
 
           <div class="info-panel">
-            <h3>Privacy &amp; Academic Integrity</h3>
+            <h3>Data Privacy, Testing Scope &amp; Evaluation Limits</h3>
             <ul>
-              <li><strong>No real client data here:</strong> Although a practising lawyer tested Legal Bot on real work, every screenshot on this site comes strictly from synthetic test cases—no real names, case numbers, or client documents appear anywhere.</li>
-              <li><strong>No coursework misuse:</strong> ScholarOS is a personal research prototype built to study quote verification and audit trails. It has never been used on any of my graded university assignments and is not shared with students.</li>
+              <li><strong>Synthetic screenshots only:</strong> Informal field testing of the Legal Agent involved one practising Chinese lawyer; every screenshot here uses synthetic test cases with zero real client data.</li>
+              <li><strong>Offline benchmark use:</strong> ScholarOS was evaluated offline on past public and course prompts solely to study citation verification; no generated output was ever submitted.</li>
+              <li><strong>No human-expert grading yet:</strong> Evaluations so far relied on automated verification counts and LLM graders; obtaining ethics approval and recruiting human domain experts (lawyers, academic markers, accountants) is my immediate next milestone.</li>
             </ul>
           </div>
         </div>
@@ -936,96 +937,96 @@
   </div>
 
   <script>
-    // --- 1. Plain-English 3-Layer Explorer ---
+    // --- 1. Interactive 3-Layer Explorer ---
     const archData = {
       layer2: {
-        eyebrow: "Layer 2 · Optional Tweaks",
-        title: "Personal or Company Settings",
-        desc: "You do not have to be a large company to use this. Both solo workers and big firms sit on the same base—they just add different personal or team preferences on top.",
+        eyebrow: "Layer 2 · Optional Tailoring",
+        title: "Personal or Firm Overlay",
+        desc: "Both solo practitioners and large firms sit on the same Layer 0 + Layer 1 baseline, adding only lightweight personal preferences or organizational sign-off rules on top.",
         subTabs: [
           {
-            label: "Solo Worker",
+            label: "Solo Practitioner",
             items: [
-              { k: "Your Own Templates & Style", v: "Drop in your preferred document layout, personal checklists, and local folders without touching code." },
-              { k: "Files Stay on Your Machine", v: "Client files or draft papers stay inside isolated local folders that you can wipe in one click." },
-              { k: "Only Pause Where It Matters", v: "Pick the 1–2 big moments where the tool must stop and wait for you, instead of popping up every 10 seconds." }
+              { k: "Personal Templates & Checklists", v: "Attach personal drafting formats, preferred citation styles, and local reference folders without editing code." },
+              { k: "Local Matter Isolation", v: "Client files and draft documents stay inside isolated local workspaces with explicit wipe controls." },
+              { k: "Selective Pause Points", v: "Configure the key decision forks where the agent must stop for review rather than triggering constant pop-ups." }
             ]
           },
           {
-            label: "Team / Company",
+            label: "Firm / Organization",
             items: [
-              { k: "Manager & Partner Sign-Off", v: "Require a senior lawyer, partner, or audit manager to review and approve before anything goes out." },
-              { k: "Private Firm Knowledge", v: "Connect internal firm guides, past cases, or ERP records without mixing data across different clients." },
-              { k: "Clear Audit Records", v: "Keep tamper-proof logs of who wrote what and which file backed every claim." }
+              { k: "Multi-Level Review Sign-Off", v: "Require partner, senior lawyer, or audit-manager approval before final documents can be exported." },
+              { k: "Private Firm Knowledge", v: "Connect internal firm precedents, SOPs, or ERP data without cross-client data leakage." },
+              { k: "Tamper-Evident Audit Records", v: "Retain hash-chained logs recording which human and AI steps produced each claim." }
             ]
           }
         ]
       },
       layer1: {
-        eyebrow: "Layer 1 · Start With the Industry",
-        title: "Industry Pack (Plug-in Rules for One Profession)",
-        desc: "A solo lawyer and a 500-lawyer firm follow mostly the same evidence and privacy rules. Putting those shared rules into an Industry Pack lets anyone in that job get started in minutes.",
+        eyebrow: "Layer 1 · Profession-Level Pack",
+        title: "Industry Pack (Domain Data, Risk Flags & Expert-Gated Skills)",
+        desc: "I hypothesize that a substantial share of evidentiary, privacy, and formatting rules belongs at the profession layer rather than inside bespoke firm IT. Measuring how much effort this saves is an open empirical question.",
         subTabs: [
           {
-            label: "Law (Built)",
+            label: "Law (Prototype 1)",
             items: [
-              { k: "Trusted Legal Sources", v: "Connects to licensed case-law search (Alibaba Cloud FaRui) and shows per-page OCR status on scanned files." },
-              { k: "Lawyer-Approved Skills (48)", v: "Legal workflow skills can pass automated tests, but cannot be published until a real practising lawyer signs off." },
-              { k: "No Guessing Missing Facts", v: "Clearly separates case facts, party claims, and AI guesses; refuses to invent missing case numbers or pages." }
+              { k: "Licensed Legal Retrieval", v: "Connects to Alibaba Cloud FaRui case search and leaves unreturned case numbers or dates blank instead of guessing." },
+              { k: "Skill Sign-Off Release Gate", v: "Wraps custom and CC BY-NC-ND 4.0 legal skill templates in a cryptographic digest check and a lawyer sign-off release gate designed to block unreviewed skills." },
+              { k: "File-Fingerprint & OCR Visibility", v: "Flags unreadable scans and automatically disables stale or corrupted OCR extractions." }
             ]
           },
           {
-            label: "Research (Built)",
+            label: "Academic Research (Prototype 2)",
             items: [
-              { k: "Trusted Academic Sources", v: "Checks OpenAlex, Crossref, and Europe PMC—showing metadata and retraction status separately." },
-              { k: "Read First, Write Later", v: "Forces the agent to read the full PDF and match exact [E#] quotes before making any claim." },
-              { k: "Catch Subtle Over-Claims", v: "Flags sentences that claim more than the cited paper actually says, and marks missing sources with [TODO]." }
+              { k: "Decoupled Metadata & Retractions", v: "Checks OpenAlex and Crossref independently, displaying explicit warnings for missing DOIs, abstract-only reads, or unknown retraction status." },
+              { k: "Whole-Sentence Excerpt Grounding", v: "Verifies exact [E#] passages with marked non-citable neighbour sentences to reduce passage-boundary misreadings." },
+              { k: "Sentence-Level Over-Claim Audits", v: "Flags drafted sentences that claim more than the cited verbatim passage actually supports." }
             ]
           },
           {
-            label: "Accounting & Audit (Next)",
+            label: "Accounting & Audit (Planned Field #3)",
             items: [
-              { k: "Trusted Financial Sources", v: "Connects to IFRS/GAAP standards, financial statements, accounting vouchers, and bank confirmations." },
-              { k: "Audit & COSO Checks", v: "Flags mismatches across statements, missing voucher proof, hidden liabilities, and related-party risks." },
-              { k: "Supports Judgement, Not Blind Trust", v: "Acts as a checkable assistant while keeping professional skepticism firmly with the human accountant." }
+              { k: "Financial & Regulatory Connectors", v: "Planned connectors for IFRS/GAAP guidance, trial balances, primary vouchers, and third-party confirmations." },
+              { k: "COSO & Vouching Checks", v: "Grounded in my Durham empirical accounting dissertation (46,094 firm-years) and 300+ voucher due-diligence background." },
+              { k: "Supporting Professional Skepticism", v: "Designed to test whether verifiable AI checks strengthen or erode accountants' professional judgement." }
             ]
           }
         ]
       },
       layer0: {
-        eyebrow: "Layer 0 · Same for Every Serious Job",
-        title: "Shared Safety Base (6 Things AI Models Cannot Promise)",
-        desc: "Even as AI models get much smarter, they still guess words by probability and cannot take legal responsibility. These six checks have to live in regular software.",
+        eyebrow: "Layer 0 · Cross-Domain Core",
+        title: "Shared Safety & Interaction Core",
+        desc: "Explicitly distinguishes deterministic verification enforced in code from human-in-the-loop interaction controls designed for appropriate reliance.",
         subTabs: [
           {
-            label: "Facts, Actions & Drafts (1–3)",
+            label: "Deterministic Code Invariants",
             items: [
-              { k: "1. Real Quotes Check", v: "Software checks that every cited line actually exists word-for-word on a real page—no made-up citations." },
-              { k: "2. Hard Lock on Risky Actions", v: "Code blocks unapproved deletions, logins, payments, or outgoing messages—never relying on polite prompts." },
-              { k: "3. Never Overwrite Your Draft", v: "Old versions stay locked; the AI proposes edits you can tick to accept or ignore, with a full change log." }
+              { k: "1. Verbatim Source Verification", v: "Deterministic checks verify that cited quotes exist verbatim in stored primary documents before export." },
+              { k: "2. Code-Enforced Action Locks", v: "Hard permission guards block unapproved deletions, logins, external sends, or cross-matter reads—independent of prompt phrasing." },
+              { k: "3. Isolation & Tamper-Evident Logs", v: "Per-matter local workspaces with wipe controls and hash-chained logs recording human and AI actions." }
             ]
           },
           {
-            label: "Privacy, Stops & Ease of Use (4–6)",
+            label: "Human Interaction Shell",
             items: [
-              { k: "4. Separate Folders & One-Click Wipe", v: "Every case or project stays in its own walled-off space so client data never leaks across jobs." },
-              { k: "5. Smart Human Checkpoints", v: "Stops only at key forks so users actually read and catch mistakes instead of blindly clicking 'OK'." },
-              { k: "6. Simple App for Non-Coders", v: "Wraps the technical checking layer in a clean desktop/mobile app that older or non-tech workers can actually open and use." }
+              { k: "4. Non-Destructive Draft Diffs", v: "Locks base versions and renders AI edits as explicit proposal cards or tick-box line diffs." },
+              { k: "5. Selective Cognitive Forcing", v: "Places mandatory human pauses at high-leverage forks while studying how to avoid alert fatigue." },
+              { k: "6. Non-Coder UI (Planned EUD Study)", v: "Wraps technical verification tools in a practitioner-facing desktop/mobile shell; zero-code pack assembly is planned PhD work." }
             ]
           }
         ]
       },
       runtime: {
-        eyebrow: "Under the Hood · Swappable",
-        title: "AI Models & Developer Runners (DeepSeek Harness dsh, Claude Code, MCP)",
-        desc: "Developer tools solve how to run an agent loop and save API costs. My safety base sits right on top of them—so whenever a better model or runner comes out, you can swap it in without losing your safety checks.",
+        eyebrow: "Execution Layer · Swappable",
+        title: "Execution Harnesses & Frontier Models (dsh, Claude Code, MCP)",
+        desc: "Developer harnesses handle tool execution, caching, and plugin loading. Keeping deterministic verification decoupled allows stronger future models to be swapped in without losing safety guarantees.",
         subTabs: [
           {
-            label: "Why Keep Them Separate?",
+            label: "Research Rationale",
             items: [
-              { k: "Not Locked to One Vendor", v: "The 8-tool MCP checker can run on top of DeepSeek Harness (dsh), Claude Code, Codex, or future runners." },
-              { k: "Clean Research Comparison", v: "Using a raw runner like dsh as the baseline lets us measure exactly how many errors the safety layer catches." },
-              { k: "Gets Better With Stronger Models", v: "Because we cut out rigid prompt scripts, stronger future models automatically lift quality while safety stays locked." }
+              { k: "Harness-Agnostic Plugin", v: "ScholarOS's 8-tool MCP verification kernel is designed to run on top of DeepSeek Harness (dsh), Claude Code, Codex, or other MCP hosts." },
+              { k: "Clean Experimental Baseline", v: "Treating a raw execution harness as Arm 1 enables a clean same-model 3-arm ablation against heavy pipelines and thin verification plugins." },
+              { k: "Preserving Model Autonomy", v: "Removing rigid workflow rules lets stronger frontier models improve analytical depth while deterministic code enforces ground-truth checks." }
             ]
           }
         ]
@@ -1074,51 +1075,51 @@
     });
     renderArchDetail();
 
-    // --- 2. Legal Bot 2.0 Slides (Plain English) ---
+    // --- 2. Legal Agent Slides (Annotated High-Res) ---
     const legalSlides = [
       {
-        src: "assets/legal-bot-handoff.png",
-        title: "Case Bot Team & Lawyer-Approved Handoff",
-        desc: "Instead of one messy chat, each case has focused bots (Facts & Evidence, Cross-Examination, Background Bot). Bots cannot pass instructions or run risky actions behind the lawyer's back.",
+        src: "assets/legal-agent-diff.png",
+        title: "Role-Based Case Bots & Tick-Box Line Diffs Against Locked v1",
+        desc: "Early iterations that only offered brief edit hints slowed down practitioner review. Reversing the flow to structured drafting + tick-box line-by-line diffs against a locked base version matched real legal revision habits.",
         points: [
-          "Hard stop banner at the top: 'A bot is waiting for your approval—nothing runs until you decide.'",
-          "Editable handoff note: the lawyer reviews and edits what Bot A hands to Bot B, and decides whether to keep the latest draft or roll back to v1 (saving v3 without deleting older drafts).",
-          "No silent retries: if a run stops halfway, existing text is saved and never quietly rerun."
+          "Pin 1: Matter-scoped bot roster (7 specialized legal roles: Facts & Evidence, Cross-Examination, Offense/Defense, Risk Review).",
+          "Pin 2: Explicit separation between rough 'Export Draft PDF' and gated 'Confirm & Export Final Version'.",
+          "Pin 3: Unticked red/green diff lines automatically preserve the original wording rather than silently overwriting the draft."
         ],
-        tags: ["Legal Bot 2.0", "Bot Handoff", "Human Approval"]
+        tags: ["Non-Destructive Diff", "Role-Based Bots", "Export Gate"]
       },
       {
-        src: "assets/legal-bot-evidence-reader.png",
-        title: "One-Click Evidence Page (E-004 · P.2) & File Check",
-        desc: "Clicking any evidence tag opens the exact page of the original uploaded file right beside the chat, and checks that the file has not changed.",
+        src: "assets/legal-agent-approval.png",
+        title: "Scoped One-Time Approval Gate for Cross-Case Reads",
+        desc: "Every legal matter resides in an isolated local workspace. Whenever a task requests searching other matters for clues, code execution pauses at a scoped, parameter-bound authorization card.",
         points: [
-          "Shows both physical PDF page (Page 2 of 3) and the printed page label (Volume-9) so page numbers never get mixed up.",
-          "Plain status bar: confirms the file fingerprint matches the original, while reminding the lawyer to verify legal relevance.",
-          "Handles messy real files honestly (scanned PDFs, Word docs, damaged files) inside the case's own isolated space."
+          "Pin 1: Isolated matter workspaces prevent accidental cross-client context mixing.",
+          "Pin 2: Displays the exact target scope (11 local matters) and marks returned snippets strictly as 'clues only, not evidence for this case'.",
+          "Pin 3: Bound to exact JSON query parameters and file versions—if either changes, the one-time approval automatically invalidates; clicking Reject never blocks current-case work."
         ],
-        tags: ["Click-to-Source", "File Integrity", "No Made-Up Pages"]
+        tags: ["Matter Isolation", "One-Time Approval", "Code-Enforced Lock"]
       },
       {
-        src: "assets/legal-bot-diff-provenance.png",
-        title: "7 Role Bots & Tick-Box Draft Edits",
-        desc: "Lawyers pick from 7 specialized legal bots on the left, then compare AI edits line by line against version v1—ticking only the changes they actually want to keep.",
+        src: "assets/legal-agent-farui.png",
+        title: "Licensed FaRui Retrieval Refusing to Invent Missing Case Numbers",
+        desc: "When external case-law APIs return incomplete metadata, the UI refuses to hallucinate case numbers or dates and warns practitioners not to treat database summaries as verified full judgments.",
         points: [
-          "Safe by default: any change you leave unticked stays as your original wording.",
-          "Clear line between rough draft ('Export Draft PDF') and final filing ('Confirm & Export Final Version').",
-          "Bottom bar confirms local storage, 48 vetted legal skills, and a clear reminder that AI output must be checked by a lawyer."
+          "Pin 1: Clearly labels source as a structured Alibaba Cloud FaRui excerpt rather than a verified full-text judgment.",
+          "Pin 2: Missing case numbers and decision dates are explicitly displayed as 'Unreturned' instead of guessed from model memory.",
+          "Pin 3: Explicit practitioner reminder that internal database IDs cannot substitute for verified official case numbers."
         ],
-        tags: ["7 Bot Roles", "Line-by-Line Diff", "Lawyer Control"]
+        tags: ["Anti-Fabrication", "Licensed API", "Honest Uncertainty"]
       },
       {
-        src: "assets/legal-bot-approval-gate.png",
-        title: "Ask-Once Permission Lock for Cross-Case Reads",
-        desc: "Each case stays walled off. If the AI wants to search older cases for clues, the app pauses and shows an exact one-time permission card.",
+        src: "assets/legal-agent-integrity.png",
+        title: "SHA File-Fingerprint Check & Corrupted-Index Blocker",
+        desc: "Practitioner testing revealed that silent OCR failures or modified source files create hidden citation risks. Deterministic integrity checks automatically disable stale extractions.",
         points: [
-          "Shows the exact search query, how many other projects it touches (11), and restricts results to 'clues only, not evidence for this case'.",
-          "Locked to that exact request: if the query or files change, permission is automatically cleared.",
-          "Saying 'Reject' never breaks or blocks work inside the current case."
+          "Pin 1: Verifies raw file SHA fingerprints and detects exact binary duplicates inside the matter folder.",
+          "Pin 2: Automatically blocks E-002 when the original file or parsing index fails integrity checks, preventing the agent from citing stale text.",
+          "Pin 3: Disables extracted excerpts with an explicit fallback link to inspect or download the raw original file."
         ],
-        tags: ["Case Isolation", "One-Time Approval", "Safe Defaults"]
+        tags: ["SHA Integrity", "OCR Visibility", "Fail-Closed Guard"]
       }
     ];
 
@@ -1142,40 +1143,29 @@
     });
     renderLegal(0);
 
-    // --- 3. ScholarOS (100% English UI) Slides (Plain English) ---
+    // --- 3. ScholarOS (100% English UI) Slides (Annotated High-Res) ---
     const scholarSlides = [
       {
-        src: "assets/scholar-en-proposals.jpg",
-        title: "Linked Exact Quotes ([E13], [E58]) & Suggested Edits",
-        desc: "Full English interface where every literature claim links to a real passage from the full text, and every AI edit shows up as a side-by-side suggestion rather than quietly changing the paper.",
+        src: "assets/scholar-en-proposals.png",
+        title: "Verbatim [E#] Full-Text Anchors & Non-Destructive Revision Cards",
+        desc: "Every literature claim binds to an exact passage extracted from stored full-text PDFs, while AI edits appear as explicit revision proposal cards that never silently overwrite prior versions.",
         points: [
-          "Clear warning banner: 'This version has changes that are not checked yet' reminds you to re-check after any edit.",
-          "Shows the exact before/after wording and logs which suggested edits you accepted.",
-          "Amber [E#] tags connect claims back to exact verified passages in the stored PDFs."
+          "Pin 1: Revision proposal card displays exact proposed wording and requires an explicit author click ('Replace with this') plus re-verification.",
+          "Pin 2: Clickable amber [E13] / [E58] anchors trace sentences directly back to verbatim whole-sentence passages in the stored full text.",
+          "Top banner ('This version has changes that are not checked yet') prevents unverified edits from slipping silently into export."
         ],
-        tags: ["English UI", "Exact Quotes", "No Silent Edits"]
+        tags: ["English UI", "Verbatim [E#] Anchors", "Tamper-Evident History"]
       },
       {
-        src: "assets/scholar-en-claim-audit.jpg",
-        title: "Catching Subtle Over-Claims & Mandatory Human Spot-Checks",
-        desc: "Even when a citation is real, AI often exaggerates what the paper actually proved. This panel flags every sentence that goes further than its source.",
+        src: "assets/scholar-en-audit-sources.png",
+        title: "Sentence-Level Over-Claim Audits & Decoupled Source Risk Flags",
+        desc: "A real citation can still be misread or stretched. Combining sentence-level claim audits (left) with decoupled Crossref/OpenAlex source warnings (right) makes subtle distortions visible before export.",
         points: [
-          "Calls out exact mismatches: e.g., 'The evidence supports this claim only in part (the claim is stronger than the evidence): E476 gives only a value row of 1,177.69...'",
-          "Refuses to hide what only a human can do: 'Spot-check the screening (30–60 records): only you can do it; without it, the methods say the screening was done by the model alone.'",
-          "Explicitly lists missing full-text PDFs instead of guessing from short abstracts."
+          "Pin 1: Flags exact over-claims in plain language (e.g., 'The evidence supports this claim only in part (the claim is stronger than the evidence): E476 gives only a value row of 1,177.69...').",
+          "Pin 2: Displays decoupled source risk tags ('No DOI: please check the details', 'Retraction status unknown', 'abstract only') instead of hiding caveats behind a single checkmark.",
+          "Pin 3: Aggregates per-source over-claim risk ('2 sentences citing it: Partly supported')—the verification core extracted into the 8-tool MCP plugin."
         ],
-        tags: ["Over-Claim Check", "Human Spot-Check", "Honest Limits"]
-      },
-      {
-        src: "assets/scholar-en-sources.jpg",
-        title: "Separate Warnings for Missing DOIs, Retractions & Weak Support",
-        desc: "Instead of hiding problems behind a single green checkmark, every source card shows separate, plain warnings so a researcher can spot weak references in seconds.",
-        points: [
-          "Shows 'No DOI: please check the details', 'Retraction status unknown', and whether the system read the full text or only an abstract.",
-          "Highlights how many sentences only partly match that source ('2 sentences citing it: Partly supported').",
-          "These exact checks became the core of my lightweight 8-tool MCP plugin."
-        ],
-        tags: ["Crossref / OpenAlex", "Clear Warnings", "Easy to Audit"]
+        tags: ["Over-Claim Audit", "Crossref / OpenAlex", "8-Tool MCP Core"]
       }
     ];
 
