@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bairui Yan — Verifiable Domain Agents | Research Portfolio &amp; System Showcase</title>
+  <meta name="description" content="Academic software showcase and PhD research portfolio of Bairui Yan (University of Warwick WMG / Durham University): Universal Deterministic Work Chassis, Legal Agent Workbench, and ScholarOS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --surface-dark: #111827;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6b7280;
+      --border: #e5e2da;
+      --border-strong: #d1ccc0;
+      --accent: #1b365d;
+      --accent-soft: #edf2f8;
+      --accent-hover: #122644;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --emerald: #065f46;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --slate-badge: #334155;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.07);
+      --shadow-lg: 0 20px 44px rgba(17, 24, 39, 0.14);
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Containers */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d3e0ef;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 880px;
+      margin-bottom: 18px;
+    }
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+    .hero-meta strong { color: var(--ink); font-weight: 600; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-num {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Section Headings */
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .section-lead {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      max-width: 780px;
+      margin-bottom: 30px;
+    }
+
+    /* Interactive 3-Tier Architecture Explorer */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .arch-layout { grid-template-columns: 1fr; }
+    }
+    .arch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .arch-layer {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .arch-layer:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-layer.active {
+      border-color: var(--accent);
+      background: #f6f9fd;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.1);
+    }
+    .arch-layer.runtime-layer {
+      border-style: dashed;
+      background: var(--surface-muted);
+    }
+    .arch-layer.runtime-layer.active {
+      background: #eef1f5;
+      border-style: solid;
+    }
+    .layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .layer-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .layer-badge.amber { background: var(--amber); }
+    .layer-badge.emerald { background: var(--emerald); }
+    .layer-badge.slate { background: var(--slate-badge); }
+    .layer-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .layer-sub {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+    .layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .arch-layer.active .pill {
+      background: #fff;
+      border-color: #c7d6ea;
+      color: var(--accent);
+    }
+
+    .arch-detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 76px;
+    }
+    .detail-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .arch-detail-panel h3 {
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .arch-detail-panel p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+    .sub-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .sub-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .detail-list li {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .detail-list li strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.87rem;
+      margin-bottom: 2px;
+    }
+
+    /* Comparison Callout: DeepSeek Harness vs Verifiable Work Chassis */
+    .compare-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-head {
+      padding: 16px 20px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .compare-head h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .compare-head span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      opacity: 0.88;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-muted);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    /* System Showcase Blocks */
+    .showcase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .viewer-grid { grid-template-columns: 1fr; }
+    }
+    .screenshot-frame {
+      background: #141821;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      position: relative;
+      transition: transform 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+    .screenshot-frame:hover { transform: translateY(-2px); }
+    .screenshot-frame img {
+      max-width: 100%;
+      max-height: 500px;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .caption-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .caption-card h3 {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+    .caption-card p {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+    .annotation-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .annotation-list li {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+    .annotation-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+    }
+    .research-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rtag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #fcd34d;
+    }
+    .rtag.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #c7d6ea;
+    }
+    .rtag.green {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    /* Ablation Pilot Card */
+    .ablation-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 780px) {
+      .ablation-grid { grid-template-columns: 1fr; }
+    }
+    .ablation-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .ablation-card.highlight {
+      border-color: var(--emerald-border);
+      background: #f6fdf9;
+    }
+    .ablation-card h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .metric-bar-wrap {
+      margin: 12px 0;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--slate-badge);
+    }
+    .bar-fill.green { background: var(--emerald); }
+    .caveat-box {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 0.86rem;
+      color: #78350f;
+    }
+    .caveat-box strong { color: #92400e; }
+
+    /* Transfer Matrix Filter */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .status-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-direct { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .status-partial { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+    .status-rebuilt { background: var(--accent-soft); color: var(--accent); border: 1px solid #c7d6ea; }
+
+    /* Briefs Download Grid */
+    .briefs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .brief-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brief-card h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+    .brief-card p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Disclosure Box */
+    .disclosure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 780px) {
+      .disclosure-grid { grid-template-columns: 1fr; }
+    }
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .info-panel h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .info-panel p, .info-panel li {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+    .info-panel ul {
+      margin-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(17, 24, 39, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      background: #fff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">B</span>
+        <span>Bairui Yan · Verifiable Domain Agents</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#architecture">3-Tier Chassis</a>
+        <a href="#legal-workbench">Legal Bot 2.0</a>
+        <a href="#scholaros">ScholarOS (EN)</a>
+        <a href="#transfer-matrix">Transfer Matrix</a>
+        <a href="#briefs">Research Briefs</a>
+        <a href="#disclosures">Integrity</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">PhD Research Portfolio &amp; Live Artifact Showcase · Dec 2026</div>
+        <h1>Verifiable Domain Agents: Universal Deterministic Work Chassis &amp; Industry-First Modular Assembly</h1>
+        <p class="hero-subtitle">
+          How can non-technical practitioners—solo lawyers, independent researchers, accountants, and organizations—safely deploy domain-specific AI agents without hallucination, silent edits, or developer configuration overhead? This portfolio presents two working prototypes built across law and academic research, an architectural ablation pilot, and a proposed doctoral framework extending into accounting and audit.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Bairui Yan</strong></span>
+          <span>MSc e-Business Management, WMG, <strong>University of Warwick</strong> (2026–2027)</span>
+          <span>BSc Accounting &amp; Finance, <strong>Durham University</strong> (2:1; 72% Final Year)</span>
+          <span>Contact: <a href="mailto:u5785355@live.warwick.ac.uk" style="color: var(--accent);">u5785355@live.warwick.ac.uk</a></span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#legal-workbench">Inspect Live UI Screenshots</a>
+          <a class="btn btn-secondary" href="briefs/Academic_CV_Bairui_Yan_PhD.pdf" target="_blank">Academic CV (PDF) ↗</a>
+          <a class="btn btn-secondary" href="#architecture">Explore 3-Tier Architecture</a>
+          <a class="btn btn-secondary" href="#briefs">Tailored Research Briefs (PDF)</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num">~95 Builds</div>
+            <div class="kpi-label">Legal Agent across WeChat, iOS &amp; Desktop — <strong>field-tested by a practising lawyer</strong></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">27 Rounds</div>
+            <div class="kpi-label">ScholarOS iterative benchmarks + <strong>8-tool deterministic MCP kernel</strong> pilot</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">143 / 0</div>
+            <div class="kpi-label">Verbatim PDF <code>[E#]</code> excerpts verified with zero broken citations in MCP pilot</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">300+ Vouchers</div>
+            <div class="kpi-label">Real-world audit &amp; COSO due-diligence grounding for proposed <strong>Domain #3: Accounting</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive 3-Tier Architecture Explorer -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-tag">01 · Conceptual &amp; Systems Architecture</div>
+        <h2>Three-Tier Inheritance: Universal Chassis → Industry Pack → Organization / Individual</h2>
+        <p class="section-lead">
+          Rather than jumping straight from generic models to bespoke enterprise software, <strong>~80% of evidentiary rules, privacy boundaries, and output norms live at the profession/industry level</strong>. Click any layer below to inspect its exact mechanisms and see how this framework sits <em>above</em> developer execution runtimes such as DeepSeek Harness (<code>dsh</code>) or Claude Code.
+        </p>
+
+        <div class="arch-layout">
+          <div class="arch-stack" role="tablist" aria-label="Architecture layers">
+            <div class="arch-layer" data-layer="layer2" tabindex="0">
+              <div class="layer-header">
+                <span class="layer-title">Organization / Individual Overlay</span>
+                <span class="layer-badge slate">Layer 2 · Optional</span>
+              </div>
+              <div class="layer-sub">Lightweight personal preferences or firm-level approval chains layered on top of an Industry Pack.</div>
+              <div class="layer-pills">
+                <span class="pill">Solo Practitioner Prefs</span>
+                <span class="pill">Firm Multi-Level Sign-Off</span>
+                <span class="pill">Private Templates &amp; Corpus</span>
+              </div>
+            </div>
+
+            <div class="arch-layer active" data-layer="layer1" tabindex="0">
+              <div class="layer-header">
+                <span class="layer-title">Industry / Profession Norm Pack (Industry-First)</span>
+                <span class="layer-badge amber">Layer 1 · Plug-in Pack</span>
+              </div>
+              <div class="layer-sub">Attaching Layer 1 onto Layer 0 lets <strong>any individual worker</strong> deploy a verifiable domain agent out-of-the-box without coding.</div>
+              <div class="layer-pills">
+                <span class="pill">Law (Built)</span>
+                <span class="pill">Academic Research (Built)</span>
+                <span class="pill">Accounting &amp; Audit (Proposed)</span>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="layer0" tabindex="0">
+              <div class="layer-header">
+                <span class="layer-title">Universal Deterministic Work Chassis</span>
+                <span class="layer-badge emerald">Layer 0 · Reusable Core</span>
+              </div>
+              <div class="layer-sub">Addresses the <strong>6 structural gaps</strong> probabilistic LLMs cannot guarantee alone—reusable across professions (~70–80% of engineering).</div>
+              <div class="layer-pills">
+                <span class="pill">Verbatim Anchoring</span>
+                <span class="pill">Action Sandbox</span>
+                <span class="pill">Immutable Proposals</span>
+                <span class="pill">Isolation &amp; Wipe</span>
+                <span class="pill">HITL Gates</span>
+                <span class="pill">Zero-Config Shell</span>
+              </div>
+            </div>
+
+            <div class="arch-layer runtime-layer" data-layer="runtime" tabindex="0">
+              <div class="layer-header">
+                <span class="layer-title">Replaceable Execution Runtime &amp; Frontier Models</span>
+                <span class="layer-badge">Underlying Engine</span>
+              </div>
+              <div class="layer-sub">Developer-facing execution harnesses (<code>DeepSeek Harness dsh</code> / Cordis, Claude Code, Codex, MCP hosts) + interchangeable LLMs.</div>
+              <div class="layer-pills">
+                <span class="pill">DeepSeek Harness (dsh)</span>
+                <span class="pill">MCP Protocol</span>
+                <span class="pill">Claude / GPT / DeepSeek</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-detail-panel" id="arch-detail">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Comparison Table: DeepSeek Harness vs Verifiable Work Chassis -->
+        <div class="compare-box">
+          <div class="compare-head">
+            <h3>Architectural Separation: Execution Runtime (e.g., DeepSeek Harness <code>dsh</code>) vs. Verifiable Work Chassis</h3>
+            <span>Complementary Layers — Not Competing Runtimes</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 18%;">Dimension</th>
+                  <th style="width: 41%;">General Execution Runtime (<code>DeepSeek Harness dsh</code>, Claude Code)</th>
+                  <th style="width: 41%;">Proposed Framework (Universal Chassis → Industry → Org/Individual)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Goal</strong></td>
+                  <td><em>Run an agent flexibly</em>: agent loop, model adapters, tool registry, prefix caching, hot-swappable Cordis plugins.</td>
+                  <td><em>Deliver accountable professional work safely</em>: zero-fabrication evidence anchoring, auditable diffs, compliance gates, and non-technical usability.</td>
+                </tr>
+                <tr>
+                  <td><strong>Target User</strong></td>
+                  <td>Technically fluent individual developers (CLI, <code>cordis.patch.yml</code>, plugin lifecycle, API/environment management).</td>
+                  <td><strong>Any non-technical practitioner</strong> (solo lawyer, researcher, accountant) as well as teams and enterprises—zero-config assembly via Industry Packs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Security &amp; Trust Model</strong></td>
+                  <td>High-privilege developer preview; community plugins often request broad filesystem, env, and shell permissions.</td>
+                  <td>Zero-trust accountability boundaries: per-matter isolation, one-click wipe, code-enforced action sandboxing, and immutable version provenance.</td>
+                </tr>
+                <tr>
+                  <td><strong>Domain Abstraction</strong></td>
+                  <td>Abstracts <em>technical software modules</em>; no native industry-norm or acceptance-benchmark inheritance layer.</td>
+                  <td>Abstracts <em>professional norms &amp; oversight</em>: practitioner-signed Industry Packs reused by thousands of individuals and tailored by firms.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: System 1 — Legal Bot 2.0 -->
+    <section id="legal-workbench">
+      <div class="container">
+        <div class="section-tag">02 · System Artifact 1 (Domain: Law · May–Nov 2026)</div>
+        <h2>Legal Bot 2.0 — Multi-Bot Verifiable Legal Workbench (~95+ Builds)</h2>
+        <p class="section-lead">
+          Field-tested by a practising Chinese lawyer and evolved across WeChat Mini Program, native iOS (SwiftUI), and a local desktop multi-bot workbench (7 specialized litigation bots, 48 vetted legal skills). All screenshots below come from <strong>100% synthetic acceptance test cases</strong> with zero real client data. Click any screenshot to inspect full resolution.
+        </p>
+
+        <div class="showcase-tabs" id="legal-tabs">
+          <button class="tab-btn active" data-idx="0">1. Multi-Bot Team &amp; Handoff Gate</button>
+          <button class="tab-btn" data-idx="1">2. Evidence Page &amp; Hash Verification</button>
+          <button class="tab-btn" data-idx="2">3. Selective Diff &amp; Bot Roster</button>
+          <button class="tab-btn" data-idx="3">4. Scoped Cross-Case Sandbox</button>
+        </div>
+
+        <div class="viewer-grid">
+          <div class="screenshot-frame" id="legal-frame" title="Click to zoom">
+            <img id="legal-img" src="assets/legal-bot-handoff.png" alt="Legal Bot 2.0 multi-bot team handoff and approval gate" />
+            <span class="zoom-hint">Click to zoom ↗</span>
+          </div>
+          <div class="caption-card" id="legal-caption">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: System 2 — ScholarOS (English Edition) -->
+    <section id="scholaros">
+      <div class="container">
+        <div class="section-tag">03 · System Artifact 2 (Domain: Academic Research · English Edition · Oct–Dec 2026)</div>
+        <h2>ScholarOS (English Edition): Evidence-Verification Workbench &amp; 8-Tool MCP Kernel</h2>
+        <p class="section-lead">
+          Built by porting Layer 0 governance primitives from Legal Bot into English academic research to evaluate cross-domain transfer and evidence traceability. All screenshots below show the <strong>full English UI</strong>. <em>Strictly a personal research prototype—never used for any assessed university coursework.</em>
+        </p>
+
+        <div class="showcase-tabs" id="scholar-tabs">
+          <button class="tab-btn active" data-idx="0">1. Verbatim [E#] Chips &amp; Proposals (EN)</button>
+          <button class="tab-btn" data-idx="1">2. Claim-Support &amp; Spot-Check Audit (EN)</button>
+          <button class="tab-btn" data-idx="2">3. Decoupled Sources &amp; Retractions (EN)</button>
+        </div>
+
+        <div class="viewer-grid">
+          <div class="screenshot-frame" id="scholar-frame" title="Click to zoom">
+            <img id="scholar-img" src="assets/scholar-en-proposals.jpg" alt="ScholarOS English verbatim evidence anchoring and revision proposals" />
+            <span class="zoom-hint">Click to zoom ↗</span>
+          </div>
+          <div class="caption-card" id="scholar-caption">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Architectural Ablation Pilot Card -->
+        <div class="ablation-grid">
+          <div class="ablation-card">
+            <h4>
+              <span>Heavy 7-Stage Standalone Orchestrator (26 Rounds)</span>
+              <span class="rtag">Baseline Prototype</span>
+            </h4>
+            <p style="font-size: 0.86rem; color: var(--ink-secondary);">
+              Rigid multi-stage workflow with extensive prompt rules. Across 26 rounds of blind pairwise evaluation, essay/review quality plateaued (~59–66 UK scale) and sentence-level audits caught <strong>7–10 subtle misreadings per 30–46 cited sentences</strong>.
+            </p>
+            <div class="metric-bar-wrap">
+              <div class="metric-row"><span>Pilot Task Blinded Mean Score</span><span>59.33 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 59.33%;"></div></div>
+            </div>
+            <p style="font-size: 0.81rem; color: var(--ink-muted);">Key lesson: Hard-coded orchestration rules over-constrain frontier models and become brittle as models improve.</p>
+          </div>
+
+          <div class="ablation-card highlight">
+            <h4>
+              <span>Thin 8-Tool Deterministic MCP Kernel + Human Gate</span>
+              <span class="rtag green">Exploratory Pilot (+8 pts)</span>
+            </h4>
+            <p style="font-size: 0.86rem; color: var(--ink-secondary);">
+              Stripped rigid orchestration down to an <strong>8-tool deterministic verification kernel</strong> (full-text fetch, verbatim <code>[E#]</code> matching, Crossref/OpenAlex checks, export gate) + mandatory pre-outline human gate over the exact same 14 real PDFs.
+            </p>
+            <div class="metric-bar-wrap">
+              <div class="metric-row"><span>Pilot Task Blinded Mean Score (143/143 Verbatim Checks Passed)</span><span>67.33 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width: 67.33%;"></div></div>
+            </div>
+            <p style="font-size: 0.81rem; color: var(--emerald);">Key hypothesis: Keep deterministic trust &amp; verification in the chassis; delegate reasoning to frontier models and humans.</p>
+          </div>
+        </div>
+
+        <div class="caveat-box">
+          <strong>Methodological Transparency &amp; Planned Controlled Benchmark:</strong> The +8-point architectural refactor pilot above is strictly hypothesis-generating (<code>N=1</code> task, model-family difference, and same-family LLM graders). My planned MSc dissertation / PhD Year 1 study executes a pre-registered <strong>3-arm controlled ablation</strong> (Raw Execution Harness vs. Heavy Orchestrator vs. Thin Verifiable Work Chassis) holding the underlying frontier model constant, evaluated with <strong>cross-family blind judges</strong> and <strong>human domain experts</strong> (lawyers, academic markers, and accountants).
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Cross-Domain Transfer Matrix -->
+    <section id="transfer-matrix">
+      <div class="container">
+        <div class="section-tag">04 · Cross-Domain Empirical Evidence</div>
+        <h2>What Transferred from Law to Academic Research—and Proposed Domain #3 (Accounting &amp; Audit)</h2>
+        <p class="section-lead">
+          Building two domains empirically separated reusable Layer 0 chassis primitives from Layer 1 industry packs. Filter the matrix below to inspect transferability and how my Durham Accounting &amp; Finance + 300-voucher due-diligence background grounds Domain #3.
+        </p>
+
+        <div class="filter-row" id="matrix-filters">
+          <button class="tab-btn active" data-filter="all">All Patterns (8)</button>
+          <button class="tab-btn" data-filter="direct">Direct Layer 0 Transfer (4)</button>
+          <button class="tab-btn" data-filter="partial">Principle Kept, Mechanism Rebuilt (2)</button>
+          <button class="tab-btn" data-filter="rebuilt">Layer 1 Industry Pack Rebuild (2)</button>
+        </div>
+
+        <div class="compare-box" style="margin-top: 0;">
+          <div class="table-wrap">
+            <table id="transfer-table">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">Design Pattern</th>
+                  <th style="width: 22%;">Law (Built)</th>
+                  <th style="width: 22%;">Academic Research (Built)</th>
+                  <th style="width: 22%;">Accounting &amp; Audit (Proposed)</th>
+                  <th style="width: 15%;">Transfer Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="direct">
+                  <td><strong>Staged HITL Checkpoints</strong></td>
+                  <td>Pause for lawyer confirmation at key case junctions</td>
+                  <td>Mandatory user approval of scope, sources &amp; outline</td>
+                  <td>Auditor sign-off on materiality, sampling &amp; exceptions</td>
+                  <td><span class="status-chip status-direct">Direct · L0</span></td>
+                </tr>
+                <tr data-cat="direct">
+                  <td><strong>Immutable Versions &amp; Proposals</strong></td>
+                  <td>Draft versions + per-paragraph review &amp; restore</td>
+                  <td>Immutable versions; AI emits accept/reject proposals</td>
+                  <td>Locked audit working papers; traceable adjustment proposals</td>
+                  <td><span class="status-chip status-direct">Direct · L0</span></td>
+                </tr>
+                <tr data-cat="direct">
+                  <td><strong>Action &amp; Privilege Sandbox</strong></td>
+                  <td>Scoped one-time approvals; hard block on logins/deletes</td>
+                  <td>Identical deterministic action &amp; export guards</td>
+                  <td>Read-only ledger sandbox; block unapproved journal posts</td>
+                  <td><span class="status-chip status-direct">Direct · L0</span></td>
+                </tr>
+                <tr data-cat="direct">
+                  <td><strong>Provenance &amp; Isolation</strong></td>
+                  <td>Per-case local isolation, wipe &amp; activity-based timeouts</td>
+                  <td>Append-only hash-chained provenance log (agent-unwritable)</td>
+                  <td>Client-isolated engagement vault &amp; COSO audit trail</td>
+                  <td><span class="status-chip status-direct">Direct · L0</span></td>
+                </tr>
+                <tr data-cat="partial">
+                  <td><strong>Verbatim Evidence Anchoring</strong></td>
+                  <td>File name + OCR page + explicit <em>"page to be verified"</em></td>
+                  <td>Verbatim <code>[E#]</code> substring match + printed page number</td>
+                  <td>Voucher/invoice ID + line-item amount cross-footing check</td>
+                  <td><span class="status-chip status-partial">Principle · L0/L1</span></td>
+                </tr>
+                <tr data-cat="partial">
+                  <td><strong>Multi-Role Synthesis</strong></td>
+                  <td>Mock-court loop (judge, opposing counsel, coach)</td>
+                  <td>Independent planning, theory &amp; method critique roles</td>
+                  <td>Preparer vs. skeptical reviewer (COSO risk challenge)</td>
+                  <td><span class="status-chip status-partial">Roles · L1</span></td>
+                </tr>
+                <tr data-cat="rebuilt">
+                  <td><strong>Licensed Domain Sources</strong></td>
+                  <td>Alibaba Cloud FaRui API + local case OCR corpus</td>
+                  <td>OpenAlex, Crossref, Europe PMC, university library PDFs</td>
+                  <td>IFRS/GAAP standards, ERP ledgers, bank confirmations</td>
+                  <td><span class="status-chip status-rebuilt">Industry · L1</span></td>
+                </tr>
+                <tr data-cat="rebuilt">
+                  <td><strong>Output Norms &amp; Risk Boundary</strong></td>
+                  <td>Chinese civil/criminal pleadings; client/court liability</td>
+                  <td>Harvard/APA referencing; academic integrity &amp; retractions</td>
+                  <td>Audit memos &amp; statutory disclosures; misstatement risk</td>
+                  <td><span class="status-chip status-rebuilt">Industry · L1</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Tailored Research Briefs -->
+    <section id="briefs">
+      <div class="container">
+        <div class="section-tag">05 · Tailored Doctoral Research Briefs (PDF)</div>
+        <h2>Three Disciplinary Framing Tracks</h2>
+        <p class="section-lead">
+          Because verifiable domain agents sit at the intersection of Information Systems, HCI, and Software Engineering, I prepared three focused 2-page PDF briefs tailored to each research community's theoretical lens and evaluation standards.
+        </p>
+
+        <div class="briefs-grid">
+          <div class="brief-card">
+            <div>
+              <div class="rtag blue" style="margin-bottom: 10px;">Track A · Business School IS / DSR</div>
+              <h3>Information Systems, DSR &amp; Professional Governance</h3>
+              <p>Frames the 3-tier chassis via Design Science Research, modular platform architecture, decentralized AI governance, and Accounting/Audit extension (<em>MISQ / ISR / JMIS</em>).</p>
+            </div>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackA_IS_DSR.pdf" target="_blank">Open Track A Brief (PDF) ↗</a>
+          </div>
+
+          <div class="brief-card">
+            <div>
+              <div class="rtag" style="margin-bottom: 10px;">Track B · HCI / EUD / Human-AI</div>
+              <h3>End-User Development, Drift Mitigation &amp; Trust Calibration</h3>
+              <p>Frames non-technical practitioner assembly, mitigating evidence/stance drift, older-user onboarding friction, and combating approval fatigue (<em>CHI / CSCW / UIST / DIS</em>).</p>
+            </div>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackB_HCI_EUD.pdf" target="_blank">Open Track B Brief (PDF) ↗</a>
+          </div>
+
+          <div class="brief-card">
+            <div>
+              <div class="rtag green" style="margin-bottom: 10px;">Track C · SE × HCI / Architecture</div>
+              <h3>Execution Harnesses vs. Thin Deterministic Verification Kernels</h3>
+              <p>Frames runtime/chassis separation (<code>dsh</code> vs. Layer 0), heavy orchestration vs. thin 8-tool MCP ablation, action sandboxing, and controlled systems benchmarks (<em>ICSE / FSE / UIST</em>).</p>
+            </div>
+            <a class="btn btn-primary" href="briefs/Research_Brief_TrackC_SE_Architecture.pdf" target="_blank">Open Track C Brief (PDF) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Transparent Authorship & Integrity Disclosures -->
+    <section id="disclosures">
+      <div class="container">
+        <div class="section-tag">06 · Research Integrity &amp; Authorship Transparency</div>
+        <h2>Explicit Disclosures &amp; Engineering Discipline</h2>
+        <div class="disclosure-grid">
+          <div class="info-panel">
+            <h3>AI-Assisted Implementation vs. Human Research Ownership</h3>
+            <p>
+              Coming from an Accounting &amp; Finance background rather than traditional CS, I used AI coding agents (<strong>Codex</strong> for the Legal Workbench; <strong>Claude Code</strong> for ScholarOS) to write most implementation code. My personal contribution across hundreds of logged development iterations was <strong>problem framing, system architecture, invariant design, failure-mode diagnosis, rule-pruning discipline, and benchmark evaluation</strong>:
+            </p>
+            <ul>
+              <li>Enforced <em>general mechanisms over single-case rule patches</em> across both codebases.</li>
+              <li>Delegated overlapping execution utilities back to native harnesses (Codex / MCP) instead of duplicating infrastructure.</li>
+              <li>Replaced brittle 15-minute fixed timeouts with 8-minute inactivity liveness detection and reversed proposal-only editing after observing practitioner friction.</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>Privacy &amp; Academic Integrity Boundaries</h3>
+            <ul>
+              <li><strong>Zero client confidentiality exposure:</strong> While the Legal Workbench has been field-tested by a practising lawyer, every screenshot and dataset shown on this page comes exclusively from synthetic test cases—no real client files, names, or case numbers appear anywhere.</li>
+              <li><strong>Strict academic integrity on ScholarOS:</strong> ScholarOS is a personal research artifact built to study verifiable citation grounding and deterministic provenance. It has never been used for any of my assessed university coursework and is not distributed to students; its architecture has been refactored strictly toward deterministic evidence verification and provenance rather than automated ghostwriting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Bairui Yan</strong> · MSc e-Business Management, WMG, University of Warwick · BSc Accounting &amp; Finance, Durham University</p>
+      <p style="margin-top: 6px;">Portfolio last updated December 2026 · Contact: <a href="mailto:u5785355@live.warwick.ac.uk">u5785355@live.warwick.ac.uk</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full resolution screenshot">
+    <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    <img id="lightbox-img" src="" alt="Expanded screenshot" />
+  </div>
+
+  <script>
+    // --- 1. Interactive 3-Tier Architecture Data ---
+    const archData = {
+      layer2: {
+        eyebrow: "Layer 2 · Optional Tailoring",
+        title: "Organization / Individual Overlay",
+        desc: "Sits cleanly above an Industry Pack so solo workers and large organizations share the exact same underlying verification engine without rewriting code.",
+        subTabs: [
+          {
+            label: "Solo Practitioner",
+            items: [
+              { k: "Zero-IT Personalization", v: "Attach personal drafting preferences, private precedent folders, and preferred citation styles on top of Layer 1." },
+              { k: "Local Data Sovereignty", v: "Client files or unpublished manuscripts stay isolated on the practitioner's local machine with one-click deletion." },
+              { k: "Calibrated Personal Gates", v: "Choose which 1–2 high-risk checkpoints pause for manual review to avoid approval fatigue." }
+            ]
+          },
+          {
+            label: "Enterprise / Firm",
+            items: [
+              { k: "Multi-Level Sign-Off Policies", v: "Enforce partner/manager approval before external filings, audit memos, or client deliveries." },
+              { k: "Proprietary Knowledge Vault", v: "Connect internal firm precedents, ERP ledgers, and compliance checklists without cross-client memory leakage." },
+              { k: "Centralized Audit Governance", v: "Aggregate tamper-evident provenance logs across teams for statutory or internal quality control." }
+            ]
+          }
+        ]
+      },
+      layer1: {
+        eyebrow: "Layer 1 · Industry-First Modularity",
+        title: "Industry / Profession Norm Pack",
+        desc: "Captures the ~80% of evidentiary rules, data protocols, and compliance boundaries shared across everyone in a profession. Plugging Layer 1 onto Layer 0 enables immediate real-world deployment.",
+        subTabs: [
+          {
+            label: "Law (Built)",
+            items: [
+              { k: "Data Source Connector", v: "Licensed Alibaba Cloud FaRui full-text case retrieval + per-page OCR verification status." },
+              { k: "Practitioner-Signed Skill Pack", v: "48 Chinese legal workflow skills; skills pass automated checks but cannot be released without a practising lawyer's sign-off." },
+              { k: "Epistemic & Risk Boundary", v: "Separates case metadata, party claims, verified evidence, and AI inferences; never fabricates missing case numbers or page numbers." }
+            ]
+          },
+          {
+            label: "Academic Research (Built)",
+            items: [
+              { k: "Data Source Connector", v: "OpenAlex, Crossref, Europe PMC, and full-text PDF ingestion with separate metadata/retraction verification." },
+              { k: "Read-First Evidence Protocol", v: "Mandatory full-text reading and verbatim [E#] excerpt anchoring before argument synthesis." },
+              { k: "Academic Integrity Boundary", v: "Explicit [TODO] gap markers, sentence-level source-support audits, and hash-chained provenance logs." }
+            ]
+          },
+          {
+            label: "Accounting & Audit (Proposed #3)",
+            items: [
+              { k: "Data Source Connector", v: "IFRS/GAAP standards, audited financial statements, accounting vouchers, and bank/inventory confirmations." },
+              { k: "COSO & Skepticism Skill Pack", v: "Checks three-statement consistency, voucher authenticity sampling, hidden liabilities, and related-party risk flags." },
+              { k: "Professional Judgement Boundary", v: "Supports the auditor as an evidence-anchored verification partner while preserving human professional skepticism." }
+            ]
+          }
+        ]
+      },
+      layer0: {
+        eyebrow: "Layer 0 · Cross-Domain Reusable Core",
+        title: "Universal Deterministic Work Chassis (6 Structural Gaps)",
+        desc: "Probabilistic models—regardless of scale—cannot independently guarantee these six properties. Locking them into deterministic software creates an upgrade-resilient foundation.",
+        subTabs: [
+          {
+            label: "Verification & Safety (1–3)",
+            items: [
+              { k: "1. Deterministic Factual Anchoring", v: "Mechanical verbatim matching against primary sources/pages; unverified citations are blocked at the code layer." },
+              { k: "2. Action & Privilege Sandbox", v: "Code-enforced prohibition on unauthorized deletions, logins, payments, or external sends; scoped one-time approvals." },
+              { k: "3. Immutable Versions & Proposals", v: "Agents never silently overwrite approved drafts; edits are emitted as reviewable proposals with append-only provenance logs." }
+            ]
+          },
+          {
+            label: "Privacy, HITL & Usability (4–6)",
+            items: [
+              { k: "4. Per-Matter Isolation & One-Click Wipe", v: "Strict workspace partitioning preventing cross-client or cross-project memory leakage, with local destruction controls." },
+              { k: "5. Selective HITL Gatekeeper", v: "Pauses only at high-leverage decision forks and surfaces risk explicitly to combat rubber-stamping approval fatigue." },
+              { k: "6. Zero-Config Thin Shell", v: "Decouples protocol/MCP verification from a clean desktop/mobile UI usable by non-technical and older practitioners." }
+            ]
+          }
+        ]
+      },
+      runtime: {
+        eyebrow: "Underlying Engine · Replaceable Plumbing",
+        title: "Execution Harness (e.g., DeepSeek Harness dsh) & Frontier LLMs",
+        desc: "Developer runtimes solve how to execute tool loops, cache prefixes, and load code plugins—not how to verify professional accountability. Treating the runtime as a swappable layer keeps the Work Chassis future-proof.",
+        subTabs: [
+          {
+            label: "Why Separate Layers?",
+            items: [
+              { k: "Runtime Independence", v: "Layer 0 verification tools (e.g., 8-tool MCP server) can sit atop DeepSeek Harness (dsh), Claude Code, Codex, or future hosts." },
+              { k: "Baseline for Controlled Studies", v: "Raw execution harnesses provide a clean experimental baseline to measure how much Layer 0 + Layer 1 reduces hallucinations and unsafe actions." },
+              { k: "Model Scaling Tailwind", v: "Because heavy orchestration is stripped out, stronger future frontier models improve output quality without breaking deterministic guardrails." }
+            ]
+          }
+        ]
+      }
+    };
+
+    const archDetailEl = document.getElementById('arch-detail');
+    let currentLayer = 'layer1';
+    let currentSubIdx = 0;
+
+    function renderArchDetail() {
+      const d = archData[currentLayer];
+      if (!d.subTabs[currentSubIdx]) currentSubIdx = 0;
+      const tab = d.subTabs[currentSubIdx];
+      archDetailEl.innerHTML = `
+        <div class="detail-eyebrow">${d.eyebrow}</div>
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        ${d.subTabs.length > 1 ? `
+          <div class="sub-switcher">
+            ${d.subTabs.map((t, idx) => `<button class="sub-btn ${idx === currentSubIdx ? 'active' : ''}" data-sub="${idx}">${t.label}</button>`).join('')}
+          </div>
+        ` : ''}
+        <ul class="detail-list">
+          ${tab.items.map(it => `<li><strong>${it.k}</strong>${it.v}</li>`).join('')}
+        </ul>
+      `;
+      archDetailEl.querySelectorAll('.sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSubIdx = Number(btn.dataset.sub);
+          renderArchDetail();
+        });
+      });
+    }
+
+    document.querySelectorAll('.arch-layer').forEach(el => {
+      const activate = () => {
+        document.querySelectorAll('.arch-layer').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        currentLayer = el.dataset.layer;
+        currentSubIdx = 0;
+        renderArchDetail();
+      };
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+    });
+    renderArchDetail();
+
+    // --- 2. Legal Bot 2.0 Screenshot Switcher ---
+    const legalSlides = [
+      {
+        src: "assets/legal-bot-handoff.png",
+        title: "Multi-Bot Case Team & Human-Gated Handoff",
+        desc: "Case-isolated specialist bots (Facts & Evidence, Cross-Examination, Background Approval Bot) collaborate only through explicit lawyer-edited handoff memos and immutable version checkpoints.",
+        points: [
+          "Non-bypassable approval banner: 'Bot has a pending action awaiting your approval; will not proceed until handled' (未处理不会放行).",
+          "Human-in-the-loop handoff control: lawyer edits the brief passed from Bot A to Bot B and explicitly chooses whether to keep the latest draft or revert to v1 (saving v3 while preserving all intermediate history).",
+          "Strict crash-safety: interrupted sessions never auto-rerun silently ('已保留现有内容，不会自动重跑')."
+        ],
+        tags: ["Legal Bot 2.0", "Multi-Bot Handoff", "HITL Governance"]
+      },
+      {
+        src: "assets/legal-bot-evidence-reader.png",
+        title: "Clickable Evidence Chip (E-004 · P.2) & Hash Integrity Check",
+        desc: "Every legal assertion links to a clickable evidence chip that opens the exact page of the stored original document alongside cryptographic file-fingerprint verification.",
+        points: [
+          "Distinguishes physical PDF page (物理第 2/3 页) from printed PDF page label (Volume-9) so page references are never conflated.",
+          "Explicit cryptographic and epistemic status bar: 'Original file fingerprint matched; citation consistency and legal support awaiting lawyer verification'.",
+          "Handles imperfect real-world uploads explicitly (scanned.pdf, statement.docx, damaged.pdf) inside per-case isolated bots."
+        ],
+        tags: ["Verbatim Evidence", "File Hash Check", "Zero-Fabrication UI"]
+      },
+      {
+        src: "assets/legal-bot-diff-provenance.png",
+        title: "Specialized Bot Roster (7 Roles) & Selective Line-by-Line Diff",
+        desc: "Lawyers dispatch dedicated role bots (Facts & Evidence, Cross-Examination, Dispute Offense/Defense, Risk & Judicial Review) and selectively accept or reject each AI edit against immutable version v1.",
+        points: [
+          "Granular diff checkboxes ('比较基础 v1 · 逐项勾选接受，未勾选即保留原文'): unchecked edits automatically preserve the lawyer's original wording.",
+          "Separates working draft export ('导出草稿 PDF') from formal sign-off ('去确认并导出正式版') so unverified drafts never masquerade as finalized pleadings.",
+          "Bottom bar exposes local-only storage, 48 vetted legal skills, and non-legal-advice disclaimer."
+        ],
+        tags: ["Bot Team (7)", "Immutable Diffs", "Practitioner Control"]
+      },
+      {
+        src: "assets/legal-bot-approval-gate.png",
+        title: "Scoped Cross-Case Permission & Action Sandbox",
+        desc: "Whenever an agent requests access outside the isolated current matter (e.g., querying prior cases for clues), Layer 0 halts execution and renders a parameter-bound one-time authorization card.",
+        points: [
+          "Explicit scope disclosure: shows exact query JSON, 11 affected projects, and enforces 'clues only, not case evidence'.",
+          "State-bound one-time authorization: if parameters or case files change, prior approval is invalidated.",
+          "Graceful refusal: clicking 'Reject' (拒绝) never blocks in-case drafting—preventing coercive permission fatigue."
+        ],
+        tags: ["Layer 0 Sandbox", "Cross-Matter Isolation", "One-Time Approval"]
+      }
+    ];
+
+    function renderLegal(idx) {
+      const s = legalSlides[idx];
+      document.getElementById('legal-img').src = s.src;
+      document.getElementById('legal-img').alt = s.title;
+      document.getElementById('legal-caption').innerHTML = `
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <ul class="annotation-list">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="research-tag-row">${s.tags.map(t => `<span class="rtag blue">${t}</span>`).join('')}</div>
+      `;
+    }
+    document.querySelectorAll('#legal-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#legal-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLegal(Number(btn.dataset.idx));
+      });
+    });
+    renderLegal(0);
+
+    // --- 3. ScholarOS (100% English Edition) Screenshot Switcher ---
+    const scholarSlides = [
+      {
+        src: "assets/scholar-en-proposals.jpg",
+        title: "Inline Verbatim [E#] Evidence Chips & Reviewable Proposals (English UI)",
+        desc: "Full English academic workbench anchoring every literature claim to clickable verbatim full-text evidence badges ([E13], [E58]) while routing all AI edits through non-destructive reviewable proposals.",
+        points: [
+          "Explicit stale-check guard: 'This version has changes that are not checked yet' reminds the researcher to re-run deterministic verification after accepting any edit.",
+          "Transparent proposal comparison: explains exactly what changed, why no evidence IDs are required for a pure roadmap paragraph, and logs 'You accepted one suggested revision'.",
+          "Clickable amber [E#] chips link claims directly back to full-text PDF excerpts."
+        ],
+        tags: ["100% English UI", "Verbatim [E#] Anchors", "Proposal Provenance"]
+      },
+      {
+        src: "assets/scholar-en-claim-audit.jpg",
+        title: "Sentence-Level Over-Claim Audit & Mandatory Human Spot-Checks (English UI)",
+        desc: "Audits every cited sentence against its verbatim evidence excerpt to catch subtle semantic/stance drift—where a citation exists, yet the prose claims more than the source actually supports.",
+        points: [
+          "Pinpoints exact over-claims: e.g., '\"Results\", paragraph 4: The evidence supports this claim only in part (the claim is stronger than the evidence): E476 gives only a value row of 1,177.69...'.",
+          "Enforces honest human accountability: 'Spot-check the screening (30–60 records, about 20 minutes): only you can do it; without it, the methods say the screening was done by the model alone'.",
+          "Flags missing primary full texts explicitly ('Sign in to the university library: 20 full texts need it') rather than hallucinating from abstracts."
+        ],
+        tags: ["Stance/Evidence Drift", "Sentence-Level Audit", "Human Accountability"]
+      },
+      {
+        src: "assets/scholar-en-sources.jpg",
+        title: "Decoupled Metadata, Retraction & Source-Support Panel (English UI)",
+        desc: "Verification checks are deliberately decoupled rather than collapsed into a single opaque green badge, allowing scholars to inspect source reliability at a glance.",
+        points: [
+          "Surfaces independent warning chips: 'No DOI: please check the details', 'Retraction status unknown', and 'abstract only' vs. 'Read the full text'.",
+          "Aggregates sentence-level audit flags directly on the source card ('2 sentences citing it: Partly supported').",
+          "Directly informed the refactored 8-tool deterministic MCP verification kernel."
+        ],
+        tags: ["Crossref / OpenAlex", "Decoupled Checks", "Trust Calibration"]
+      }
+    ];
+
+    function renderScholar(idx) {
+      const s = scholarSlides[idx];
+      document.getElementById('scholar-img').src = s.src;
+      document.getElementById('scholar-img').alt = s.title;
+      document.getElementById('scholar-caption').innerHTML = `
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <ul class="annotation-list">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="research-tag-row">${s.tags.map(t => `<span class="rtag">${t}</span>`).join('')}</div>
+      `;
+    }
+    document.querySelectorAll('#scholar-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#scholar-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderScholar(Number(btn.dataset.idx));
+      });
+    });
+    renderScholar(0);
+
+    // --- 4. Transfer Matrix Filter ---
+    document.querySelectorAll('#matrix-filters .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#matrix-filters .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#transfer-table tbody tr').forEach(tr => {
+          tr.style.display = (f === 'all' || tr.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // --- 5. Lightbox Zoom ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    ['legal-frame', 'scholar-frame'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        const img = document.getElementById(id).querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove('open'); }
+    lightbox.addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
