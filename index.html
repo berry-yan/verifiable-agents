@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bairui Yan — Making AI Agents Reliable for Real Work</title>
-  <meta name="description" content="PhD research portfolio and live software showcase of Bairui Yan (University of Warwick / Durham University): Legal Bot 2.0, ScholarOS (English Edition), and a practical 3-layer design for trustworthy work agents." />
+  <title>Bairui Yan — Verifiable LLM Agents for Knowledge Work</title>
+  <meta name="description" content="PhD/MPhil research portfolio and prototype walkthroughs of Bairui Yan (University of Warwick / Durham University): Legal Agent Workbench, ScholarOS (English Edition), and modular verification layers for high-accountability knowledge work." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
@@ -657,19 +657,19 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-num">0 / 320</div>
-            <div class="kpi-label">Fabricated citations across 15 verified test reports (vs. <strong>12/21 = 57%</strong> by bare DeepSeek on a medical review)</div>
+            <div class="kpi-label">Fabricated citations across 15 test reports (<strong>by construction</strong>—unregistered citations blocked at export; vs. 12/21 = 57% by bare DeepSeek)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-num">9 / 27</div>
-            <div class="kpi-label">Sources unread in full text inside a web-search frontier-model draft that won <strong>12/12</strong> blind fluency tests</div>
+            <div class="kpi-label">Sources unread in full text inside a web-search model draft that won <strong>12/12</strong> blind comparisons (LLM judges)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-num">9 / 15</div>
             <div class="kpi-label">Source misreadings traced to mid-sentence cuts (43/142 excerpts); whole-sentence context cut breaks 969 → 0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-num">46,094</div>
-            <div class="kpi-label">Chinese A-share firm-years analysed in Stata (Durham dissertation), grounding Field #3: <strong>Accounting &amp; Audit</strong></div>
+            <div class="kpi-num">2 Prototypes</div>
+            <div class="kpi-label"><strong>Legal Agent</strong> (tested with one practising lawyer) + <strong>ScholarOS</strong> refactored to a thin 8-tool MCP verification plugin</div>
           </div>
         </div>
       </div>
@@ -818,55 +818,60 @@
 
         <!-- Why AI Progress Still Needs This Research -->
         <div class="why-scale-box">
-          <h3>Why This Research Still Matters Even as AI Models Keep Getting Stronger</h3>
+          <h3>Why This Research Still Matters as Models Scale and Vendors Ship Native Tools</h3>
           <p class="why-scale-lead">
-            A fair skeptical question is: <em>"Won't next-generation frontier models solve these problems on their own in 18 months?"</em> Four structural reasons explain why this problem endures—and actually becomes sharper—as base models improve:
+            Two fair skeptical questions are: <em>"Won't stronger models fix hallucinations on their own?"</em> and <em>"Won't model vendors build generic citations and tool approvals directly into their products?"</em> Four structural reasons explain why a durable research gap remains:
           </p>
           <div class="why-grid">
             <div class="why-item">
-              <strong>1. Probabilistic generation ≠ mechanical proof</strong>
-              Even if model error rates fall from 18% to 1%, lawyers, auditors, and researchers cannot sign off on "probably accurate" claims. Verifying that a claim matches an exact passage or accounting voucher must live in deterministic code, not probabilities.
+              <strong>1. Probabilistic prose ≠ auditable evidence trails</strong>
+              While financial auditing relies on statistical sampling and <em>reasonable assurance</em> rather than absolute certainty, auditors, lawyers, and researchers still require deterministic, auditable trails back to primary documents—not unverified probabilistic citations. Note the technical line: verbatim substring matching, SHA fingerprints, metadata lookups, and action locks are <strong>deterministic in code</strong>, whereas judging whether a sentence over-claims beyond its source remains model-assisted and requires human review.
             </div>
             <div class="why-item">
-              <strong>2. Models hold no legal personhood or audit liability</strong>
-              A smarter model still cannot hold a practising certificate, sign an audit opinion, or bear legal responsibility for deleting client data or sending an unauthorized filing. Action locks, matter isolation, and tamper-evident records are institutional requirements, not temporary model bugs.
+              <strong>2. Models hold no legal personhood or professional liability</strong>
+              A smarter model still cannot hold a practising certificate, sign an audit opinion, or bear legal responsibility for deleting client data or sending an unauthorized filing. Action locks, matter isolation, and tamper-evident records are institutional and legal requirements—not temporary model flaws.
             </div>
             <div class="why-item">
-              <strong>3. Smarter, more fluent models increase human overreliance</strong>
-              As prose becomes more persuasive, human reviewers become <em>more</em> likely to rubber-stamp subtle distortions. Our own 12/12 blind test showed this directly: the fluent frontier-model draft won by ~10 marks while hiding 9/27 unread full texts and 1 invented article number. Better models make verification UIs more critical, not less.
+              <strong>3. More fluent models increase the risk of human overreliance</strong>
+              As prose sounds more authoritative, reviewers face higher risk of automation bias and rubber-stamping. My 12/12 blind comparison (LLM judges) is consistent with this risk: even automated graders preferred the fluent web-search draft by ~10 marks while missing 9/27 unread full texts and 1 invented article number—underscoring why human-evaluated verification UIs are needed.
             </div>
             <div class="why-item">
-              <strong>4. Thin verification rides model progress (while heavy pipelines break)</strong>
-              Rigid multi-step apps become obsolete whenever stronger models arrive. By separating thin deterministic verification + profession-level Industry Packs from swappable harnesses (<code>dsh</code> / MCP), every jump in base-model capability strengthens this architecture—and tracking how the optimal autonomy boundary shifts over time is itself a durable research question (RQ2).
+              <strong>4. Durable value lies in Industry Packs &amp; human calibration (not generic wrappers)</strong>
+              Rigid multi-step apps break whenever stronger models arrive, and generic citation/approval UIs may eventually ship natively inside vendor harnesses. The lasting research contributions sit above the harness: <strong>profession-level Industry Packs</strong> (licensed legal/IFRS connectors, domain compliance norms) and <strong>human-factors calibration</strong> (balancing cognitive forcing against alert fatigue across real practitioners)—plus tracking how the optimal autonomy boundary shifts as models improve (RQ2).
             </div>
           </div>
         </div>
 
-        <!-- Same-Model 3-Arm Controlled Experiment -->
+        <!-- Same-Model Disentangled Controlled Experiment -->
         <div class="study-banner">
           <div class="study-banner-head">
-            <h3>Core Controlled Benchmark (Stage 1): Same-Model 3-Arm Ablation</h3>
-            <span class="rtag blue">Fixes the Model-Confound &amp; Human-Grader Gaps</span>
+            <h3>Core Controlled Benchmark (Stage 1): Same-Model Disentangled Ablation</h3>
+            <span class="rtag blue">Separates Automated Verification From Human Oversight</span>
           </div>
-          <div class="arm-grid">
+          <div class="arm-grid" style="grid-template-columns: repeat(2, 1fr);">
             <div class="arm-box">
-              <div class="arm-label">Arm A · Baseline</div>
-              <div class="arm-title">Raw Execution Harness</div>
-              <div class="arm-desc">Frontier model + swappable runner (<code>dsh</code> / vanilla MCP + web/file tools), no deterministic verification layer.</div>
+              <div class="arm-label">Arm A · Vendor / Harness Baseline</div>
+              <div class="arm-title">Native Search &amp; Citations</div>
+              <div class="arm-desc">Frontier model with native web/file search and built-in citations on a swappable runner (<code>dsh</code> / vanilla MCP), no domain verification plugin.</div>
             </div>
             <div class="arm-box">
               <div class="arm-label">Arm B · Heavy Control</div>
               <div class="arm-title">Rigid Multi-Step Pipeline</div>
-              <div class="arm-desc">Fixed sequential stages with heavy workflow constraints and prompt-level rules (standalone orchestrator).</div>
+              <div class="arm-desc">Fixed sequential stages with heavy workflow constraints (measuring how much over-constraining hurts analytical quality).</div>
             </div>
             <div class="arm-box target">
-              <div class="arm-label">Arm C · Proposed Intervention</div>
-              <div class="arm-title">Thin Verification Plugin + Selective HITL</div>
-              <div class="arm-desc">Same frontier model free to reason, paired with deterministic code checks (verbatim quotes, metadata/retractions, action locks) and selective human stops.</div>
+              <div class="arm-label">Arm C1 · Automated Layer Only</div>
+              <div class="arm-title">Thin Verification Plugin (Automated)</div>
+              <div class="arm-desc">Same frontier model free to reason, paired solely with deterministic code checks (verbatim match, metadata/retractions, action locks)—fully automated for fair comparison with Arms A &amp; B.</div>
+            </div>
+            <div class="arm-box target">
+              <div class="arm-label">Arm C2 · Human-in-the-Loop Condition</div>
+              <div class="arm-title">Thin Plugin + Selective Human Gate</div>
+              <div class="arm-desc">Adds targeted practitioner review at high-leverage forks to isolate the marginal value—and cognitive load—of human oversight over Arm C1.</div>
             </div>
           </div>
           <div class="study-metrics">
-            <strong>Controls &amp; Primary Measures:</strong> Exact same frontier model fixed across all three arms across multi-domain briefs. Measured by <strong>(1) automated verifiability audits</strong> (citation fabrication, abstract-only rate, passage-boundary errors, blocked unsafe actions), <strong>(2) sentence-level over-claim rate</strong>, <strong>(3) cross-family blind evaluation</strong>, and <strong>(4) human domain-expert marking</strong> (lawyers, academic markers, accountants).
+            <strong>Controls &amp; Primary Measures:</strong> Exact same frontier model fixed across all arms, scoped initially to <strong>one focused domain</strong> for the MSc dissertation. Evaluated by <strong>(1) automated verifiability audits</strong> (citation fabrication, abstract-only rate, passage-boundary errors, blocked unsafe actions), <strong>(2) sentence-level over-claim rate</strong>, <strong>(3) cross-family blind LLM grading</strong>, and <strong>(4) human domain-expert marking</strong>.
           </div>
         </div>
 
@@ -874,36 +879,33 @@
         <div class="stage-grid">
           <div class="stage-card">
             <div class="stage-head">
-              <span class="rtag blue">Stage 1 · MSc / PhD Year 1</span>
-              <span style="font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted);">2027</span>
+              <span class="rtag blue">Stage 1 · MSc / Foundation</span>
             </div>
-            <h3>Controlled 3-Arm Study &amp; Formal DSR Theory</h3>
+            <h3>Focused Same-Model Study &amp; Formal DSR Framing</h3>
             <ul>
-              <li>Formalize the 3-layer Design Science model anchored in DSR, modular platform governance, and appropriate reliance literature.</li>
-              <li>Execute the pre-registered same-model 3-arm ablation benchmark with cross-family judges and human domain experts.</li>
-              <li>Run initial think-aloud walkthroughs (8–12 practitioners, subject to ethics approval) to map real verification friction.</li>
+              <li>Formalize the 3-layer Design Science framing anchored in DSR, modular platform governance, and appropriate reliance literature.</li>
+              <li>Run the pre-registered same-model controlled benchmark (Arms A / B / C1 / C2) in <strong>one initial domain</strong>, calibrated with cross-family LLM judges and human domain markers.</li>
+              <li>Conduct initial think-aloud walkthroughs (6–8 practitioners, ethics-approved) to document real verification friction.</li>
             </ul>
-            <div class="stage-deliverable"><strong>Deliverables:</strong> Warwick MSc dissertation, open-source thin MCP verification plugin, and reproducible benchmark dataset.</div>
+            <div class="stage-deliverable"><strong>Deliverables:</strong> Warwick MSc dissertation, open-source thin verification plugin, and reproducible benchmark dataset.</div>
           </div>
 
           <div class="stage-card">
             <div class="stage-head">
-              <span class="rtag">Stage 2 · PhD Year 2</span>
-              <span style="font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted);">2028</span>
+              <span class="rtag">Stage 2 · PhD Core Build</span>
             </div>
             <h3>Reusable Layer 0 Library &amp; Accounting/Audit Pack</h3>
             <ul>
-              <li>Extract Layer 0 into a genuinely harness-agnostic reference library (testing true <em>code</em> reuse rather than pattern carry-over).</li>
-              <li>Instantiate <strong>Accounting &amp; Audit</strong> as Field #3: voucher-to-statement traceability, IFRS consistency, and COSO internal-control risk flags (grounded in my Durham Stata dissertation &amp; 300+ voucher due-diligence background).</li>
-              <li>Quantify cross-domain reuse ratio, setup effort, and failure taxonomy across Law, Research, and Accounting.</li>
+              <li>Extract Layer 0 into a genuinely harness-agnostic reference library to measure true <em>code</em> reuse rather than pattern carry-over.</li>
+              <li>Instantiate <strong>Accounting &amp; Audit</strong> as Field #3 using <strong>public corporate filings (annual reports/10-Ks), synthetic/anonymized voucher sets, or ethics-approved partner data</strong>—checking statement consistency, vouching trails, and COSO risk indicators.</li>
+              <li>Quantify engineering reuse ratio, setup effort, and failure taxonomy across Law, Research, and Accounting.</li>
             </ul>
             <div class="stage-deliverable"><strong>Deliverables:</strong> Open Layer 0 reference core, Accounting &amp; Audit Industry Pack, and cross-domain reuse evaluation.</div>
           </div>
 
           <div class="stage-card">
             <div class="stage-head">
-              <span class="rtag green">Stage 3 · PhD Year 3</span>
-              <span style="font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted);">2029</span>
+              <span class="rtag green">Stage 3 · PhD Human Evaluation</span>
             </div>
             <h3>Practitioner Lab &amp; Field Studies (Trust &amp; EUD)</h3>
             <ul>
@@ -949,12 +951,12 @@
         <div class="section-tag">04 · Prototype 2 (Academic Research · English UI · Oct–Dec 2026)</div>
         <h2>ScholarOS (English Edition): Citation Verification Testbed &amp; 8-Tool MCP Plugin</h2>
         <p class="section-lead">
-          Started as an end-to-end grounded-drafting prototype and refactored into a thin <strong>8-tool MCP verification plugin</strong> to test which verification patterns transfer outside law. Evaluated offline on past public and course prompts solely as an experimental benchmark; no generated output was ever submitted. Click any screenshot to zoom.
+          Started as an end-to-end grounded-drafting prototype and refactored into a thin <strong>8-tool MCP verification plugin</strong> to test which verification patterns transfer outside law. Evaluated offline on self-written test briefs and one past course brief solely as an experimental benchmark; no generated output was ever submitted. Click any screenshot to zoom.
         </p>
 
         <div class="showcase-tabs" id="scholar-tabs">
           <button class="tab-btn active" data-idx="0">1. Verbatim [E#] Anchors &amp; Proposed Edits</button>
-          <button class="tab-btn" data-idx="1">2. Over-Claim Audits &amp; Source Risk Flags</button>
+          <button class="tab-btn" data-idx="1">2. Over-Claim Audit &amp; Source Risk Panels (Two Projects)</button>
         </div>
 
         <div class="viewer-grid">
@@ -969,11 +971,11 @@
         <div class="ablation-grid">
           <div class="ablation-card">
             <h4>
-              <span>Finding 1: Deterministic Checks Eliminate Citation Fabrication</span>
-              <span class="rtag green">Verified Logs</span>
+              <span>Finding 1: Deterministic Checks Block Citation Fabrication</span>
+              <span class="rtag green">By Construction</span>
             </h4>
             <p style="font-size: 0.87rem; color: var(--ink-secondary);">
-              Across <strong>15 test reports (320 total cited sources)</strong>, ScholarOS's full-text verification layer kept fabricated citations at <strong>0 / 320</strong>. By contrast, prompting bare DeepSeek directly on a systematic medical review benchmark resulted in <strong>12 of 21 included studies fabricated (57%)</strong>.
+              Across <strong>15 test reports (320 total cited sources)</strong>, rejecting unregistered citations at export kept fabricated citations at <strong>0 / 320 by construction</strong>. By contrast, prompting bare DeepSeek directly on a systematic medical review benchmark resulted in <strong>12 of 21 included studies fabricated (57%)</strong>.
             </p>
             <div class="metric-bar-wrap">
               <div class="metric-row"><span>Bare DeepSeek Medical Review (Fabricated Studies)</span><span>57% (12/21)</span></div>
@@ -988,22 +990,22 @@
           <div class="ablation-card highlight">
             <h4>
               <span>Finding 2: The Fluency vs. Verifiability Trade-Off</span>
-              <span class="rtag blue">12/12 Blind Comparisons</span>
+              <span class="rtag blue">12/12 Blind Comparisons (LLM Judges)</span>
             </h4>
             <p style="font-size: 0.87rem; color: var(--ink-secondary);">
-              On law and agriculture test briefs, a frontier model with web search beat the heavy multi-step pipeline in <strong>12/12 blind pairwise comparisons</strong> (by ~10 marks, in ~15 min vs. ~3 hr), because strict workflow rules blocked primary case/commercial sources. Yet auditing its law draft exposed hidden integrity failures missed by blind graders:
+              On law and agriculture test briefs, a frontier model with web search beat the heavy multi-step pipeline in <strong>12/12 blind pairwise comparisons (LLM judges)</strong> by ~10 marks (~15 min vs. ~3 hr), because strict workflow rules blocked primary case/commercial sources. Yet auditing its law draft exposed hidden integrity failures missed by blind LLM graders:
             </p>
             <ul style="font-size: 0.84rem; color: var(--ink-secondary); margin: 8px 0 6px 18px;">
               <li><strong>9 of 27 cited sources</strong> never read in full text (8/16 academic sources read only by abstract/blurb);</li>
               <li><strong>1 invented article number</strong>, <strong>1 page mismatch</strong>, and <strong>9 over-claimed sentences</strong>;</li>
               <li>Separately (r19–r21), <strong>43/142 mid-sentence excerpt cuts</strong> caused <strong>9/15 misreadings</strong>; adding whole-sentence boundaries + neighbour context cut breaks 969 → 0.</li>
             </ul>
-            <p style="font-size: 0.82rem; color: var(--emerald);">Architectural takeaway: rigid pipelines over-constrain reasoning, whereas raw models hide source errors—motivating a thin <strong>8-tool MCP verification plugin</strong>.</p>
+            <p style="font-size: 0.82rem; color: var(--emerald);">Architectural takeaway: rigid pipelines over-constrain reasoning, whereas unverified models hide source errors—motivating a thin <strong>8-tool MCP verification plugin</strong>.</p>
           </div>
         </div>
 
         <div class="caveat-box">
-          <strong>Methodological Limits &amp; Next Study:</strong> All comparisons above used different underlying models across arms and relied on LLM graders without human domain markers; an experimental internal AI-text detector also measured near-random accuracy (<code>AUC 0.39–0.47</code>) and was removed. My planned MSc dissertation and PhD Year 1 study addresses these confounds directly via a <strong>same-model 3-arm controlled benchmark</strong> (raw harness vs. heavy pipeline vs. thin verification plugin) evaluated by cross-family judges and <strong>human domain experts</strong>.
+          <strong>Methodological Limits &amp; Next Study:</strong> Comparisons above used different underlying models across arms and relied on LLM graders without human domain markers. My planned MSc dissertation and PhD study addresses these confounds directly via a <strong>same-model disentangled controlled benchmark</strong> (native vendor citations vs. heavy pipeline vs. automated thin verification plugin vs. plugin + selective human gate) evaluated by cross-family judges and <strong>human domain experts</strong>.
         </div>
       </div>
     </section>
@@ -1018,10 +1020,10 @@
         </p>
 
         <div class="filter-row" id="matrix-filters">
-          <button class="tab-btn active" data-filter="all">All 8 Patterns</button>
+          <button class="tab-btn active" data-filter="all">All 7 Mechanisms</button>
           <button class="tab-btn" data-filter="direct">Pattern Carried Over (4)</button>
-          <button class="tab-btn" data-filter="partial">Distinct / Rebuilt Core (2)</button>
-          <button class="tab-btn" data-filter="rebuilt">Domain Pack &amp; Shift (2)</button>
+          <button class="tab-btn" data-filter="partial">Distinct / Rebuilt (2)</button>
+          <button class="tab-btn" data-filter="rebuilt">Architectural Shift (1)</button>
         </div>
 
         <div class="compare-box" style="margin-top: 0;">
@@ -1073,18 +1075,11 @@
                   <td><span class="status-chip status-partial">Distinct Mechanisms</span></td>
                 </tr>
                 <tr data-cat="partial">
-                  <td><strong>Primary-Source Checks</strong></td>
+                  <td><strong>Source Grounding &amp; APIs</strong></td>
                   <td>SHA file fingerprint + licensed FaRui card (missing case no. blank)</td>
-                  <td>Whole-sentence <code>[E#]</code> match + Crossref/OpenAlex flags</td>
-                  <td>Voucher/invoice ID + amount &amp; statement cross-check</td>
-                  <td><span class="status-chip status-partial">Rebuilt per Domain</span></td>
-                </tr>
-                <tr data-cat="rebuilt">
-                  <td><strong>Domain Data &amp; Formats</strong></td>
-                  <td>Alibaba Cloud FaRui API; Chinese pleading formats</td>
-                  <td>OpenAlex, Crossref, Europe PMC; Harvard/APA checks</td>
-                  <td>IFRS/GAAP rules, ledgers &amp; bank confirmations</td>
-                  <td><span class="status-chip status-rebuilt">Industry Pack (L1)</span></td>
+                  <td>Whole-sentence <code>[E#]</code> match + OpenAlex/Crossref flags</td>
+                  <td>Public corporate filings (10-K/annual reports) + synthetic voucher checks</td>
+                  <td><span class="status-chip status-partial">Rebuilt per Domain (L1)</span></td>
                 </tr>
                 <tr data-cat="rebuilt">
                   <td><strong>Skill &amp; Plugin Governance</strong></td>
@@ -1116,7 +1111,7 @@
               <h3>Modular Verification Layers &amp; Professional Judgement</h3>
               <p>Examines the profession/industry governance layer through Design Science Research, modular platform theory, and accounting professional skepticism across Law, Research, and Accounting.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackA_IS_DSR.pdf" target="_blank">Open IS &amp; Accounting Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_IS_Accounting_DSR.pdf" target="_blank">Open IS &amp; Accounting Brief (PDF) ↗</a>
           </div>
 
           <div class="brief-card">
@@ -1125,16 +1120,16 @@
               <h3>Appropriate Reliance, Evidence Drift &amp; Alert Fatigue</h3>
               <p>Examines non-programmer agent configuration, cognitive forcing vs. alert fatigue, and interactive evidence audits for surfacing subtle over-claims without inducing overreliance.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackB_HCI_EUD.pdf" target="_blank">Open HCI &amp; EUD Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_HCI_EndUser_AI.pdf" target="_blank">Open HCI &amp; EUD Brief (PDF) ↗</a>
           </div>
 
           <div class="brief-card">
             <div>
               <div class="rtag green" style="margin-bottom: 10px;">Agent Systems &amp; Verification</div>
               <h3>Execution Harnesses vs. Thin Deterministic Checkers</h3>
-              <p>Examines separating swappable developer harnesses (<code>dsh</code>, MCP) from thin deterministic verification plugins, and specifies a same-model 3-arm controlled ablation benchmark.</p>
+              <p>Examines separating swappable developer harnesses (<code>dsh</code>, MCP) from thin deterministic verification plugins, and specifies a same-model disentangled ablation benchmark.</p>
             </div>
-            <a class="btn btn-primary" href="briefs/Research_Brief_TrackC_SE_Architecture.pdf" target="_blank">Open Systems Brief (PDF) ↗</a>
+            <a class="btn btn-primary" href="briefs/Research_Brief_Agent_Systems_Verification.pdf" target="_blank">Open Systems Brief (PDF) ↗</a>
           </div>
         </div>
       </div>
@@ -1149,7 +1144,7 @@
           <div class="info-panel">
             <h3>Role &amp; Technical Skill Boundaries</h3>
             <ul>
-              <li><strong>Sole developer (AI-assisted):</strong> My formal training is in Accounting &amp; Finance (including empirical econometrics in Stata on 46,094 firm-years). I directed Codex and Claude Code to write most implementation code while personally owning architecture, safety invariants, failure analysis, and evaluation.</li>
+              <li><strong>Sole developer (AI-assisted):</strong> My formal training is in Accounting &amp; Finance (including empirical econometrics in Stata). I directed Codex and Claude Code to write most implementation code while personally owning architecture, safety invariants, failure analysis, and evaluation.</li>
               <li><strong>Design-pattern transfer, not shared code:</strong> Both prototypes were implemented as separate codebases; packaging Layer 0 as a genuinely reusable library and measuring engineering reuse is planned MSc/PhD work.</li>
               <li><strong>End-user assembly UI not yet built:</strong> The zero-code interface for snapping an Industry Pack onto Layer 0 is a proposed HCI build-and-evaluate study rather than an already completed feature.</li>
             </ul>
@@ -1159,8 +1154,8 @@
             <h3>Data Privacy, Testing Scope &amp; Evaluation Limits</h3>
             <ul>
               <li><strong>Synthetic screenshots only:</strong> Informal field testing of the Legal Agent involved one practising Chinese lawyer; every screenshot here uses synthetic test cases with zero real client data.</li>
-              <li><strong>Offline benchmark use:</strong> ScholarOS was evaluated offline on past public and course prompts solely to study citation verification; no generated output was ever submitted.</li>
-              <li><strong>No human-expert grading yet:</strong> Evaluations so far relied on automated verification counts and LLM graders; obtaining ethics approval and recruiting human domain experts (lawyers, academic markers, accountants) is my immediate next milestone.</li>
+              <li><strong>Offline benchmark use:</strong> ScholarOS was evaluated offline on self-written test briefs and one past course brief solely to study citation verification; no generated output was ever submitted.</li>
+              <li><strong>No human-expert grading yet:</strong> Evaluations so far relied on automated verification counts and LLM graders; obtaining ethics approval and recruiting human domain experts is my immediate next milestone.</li>
             </ul>
           </div>
         </div>
@@ -1231,9 +1226,9 @@
           {
             label: "Accounting & Audit (Planned Field #3)",
             items: [
-              { k: "Financial & Regulatory Connectors", v: "Planned connectors for IFRS/GAAP guidance, trial balances, primary vouchers, and third-party confirmations." },
-              { k: "COSO & Vouching Checks", v: "Grounded in my Durham empirical accounting dissertation (46,094 firm-years) and 300+ voucher due-diligence background." },
-              { k: "Supporting Professional Skepticism", v: "Designed to test whether verifiable AI checks strengthen or erode accountants' professional judgement." }
+              { k: "Public Filings & Synthetic Vouchers", v: "Planned testbed built on public corporate filings (annual reports/10-Ks), synthetic/anonymized voucher sets, or ethics-approved partner data—never confidential client files." },
+              { k: "COSO & Vouching Traceability", v: "Checks statement consistency, primary-document vouching trails, and COSO internal-control risk indicators." },
+              { k: "Supporting Professional Skepticism", v: "Designed to test whether verifiable checks strengthen or erode accountants' professional judgement under reasonable assurance." }
             ]
           }
         ]
@@ -1346,25 +1341,25 @@
       },
       {
         src: "assets/legal-agent-farui.png",
-        title: "Licensed FaRui Retrieval Refusing to Invent Missing Case Numbers",
-        desc: "When external case-law APIs return incomplete metadata, the UI refuses to hallucinate case numbers or dates and warns practitioners not to treat database summaries as verified full judgments.",
+        title: "Licensed FaRui Retrieval Refusing to Invent Missing Case Numbers (Synthetic Record Shown)",
+        desc: "When external case-law APIs return incomplete metadata, the UI refuses to hallucinate case numbers or dates and warns practitioners not to treat database summaries as verified full judgments. (Synthetic test record shown; live FaRui toggle disabled during offline UI capture.)",
         points: [
           "Pin 1: Clearly labels source as a structured Alibaba Cloud FaRui excerpt rather than a verified full-text judgment.",
           "Pin 2: Missing case numbers and decision dates are explicitly displayed as 'Unreturned' instead of guessed from model memory.",
           "Pin 3: Explicit practitioner reminder that internal database IDs cannot substitute for verified official case numbers."
         ],
-        tags: ["Anti-Fabrication", "Licensed API", "Honest Uncertainty"]
+        tags: ["Anti-Fabrication", "Licensed API", "Synthetic Test Record"]
       },
       {
         src: "assets/legal-agent-integrity.png",
         title: "SHA File-Fingerprint Check & Corrupted-Index Blocker",
-        desc: "Practitioner testing revealed that silent OCR failures or modified source files create hidden citation risks. Deterministic integrity checks automatically disable stale extractions.",
+        desc: "Practitioner testing revealed that silent parsing failures or modified source files create hidden citation risks. Deterministic integrity checks automatically disable stale extractions.",
         points: [
           "Pin 1: Verifies raw file SHA fingerprints and detects exact binary duplicates inside the matter folder.",
           "Pin 2: Automatically blocks E-002 when the original file or parsing index fails integrity checks, preventing the agent from citing stale text.",
           "Pin 3: Disables extracted excerpts with an explicit fallback link to inspect or download the raw original file."
         ],
-        tags: ["SHA Integrity", "OCR Visibility", "Fail-Closed Guard"]
+        tags: ["SHA Integrity", "Fail-Closed Guard", "Synthetic Test Record"]
       }
     ];
 
@@ -1403,14 +1398,14 @@
       },
       {
         src: "assets/scholar-en-audit-sources.png",
-        title: "Sentence-Level Over-Claim Audits & Decoupled Source Risk Flags",
-        desc: "A real citation can still be misread or stretched. Combining sentence-level claim audits (left) with decoupled Crossref/OpenAlex source warnings (right) makes subtle distortions visible before export.",
+        title: "Two Verification Panels From Separate Test Projects: Over-Claim Audit & Source Risk Flags",
+        desc: "Two independent panels shown side-by-side from two different offline test projects: Panel A (medical systematic-review test) shows model-assisted sentence-level over-claim auditing, while Panel B (platform-liability law test) shows deterministic Crossref/OpenAlex source risk flags.",
         points: [
-          "Pin 1: Flags exact over-claims in plain language (e.g., 'The evidence supports this claim only in part (the claim is stronger than the evidence): E476 gives only a value row of 1,177.69...').",
-          "Pin 2: Displays decoupled source risk tags ('No DOI: please check the details', 'Retraction status unknown', 'abstract only') instead of hiding caveats behind a single checkmark.",
-          "Pin 3: Aggregates per-source over-claim risk ('2 sentences citing it: Partly supported')—the verification core extracted into the 8-tool MCP plugin."
+          "Pin 1 (Panel A — Medical Review Test): Flags exact over-claims in plain language (e.g., 'The evidence supports this claim only in part (the claim is stronger than the evidence): E476 gives only a value row of 1,177.69...').",
+          "Pin 2 (Panel B — Law Brief Test): Displays decoupled source risk tags ('No DOI: please check the details', 'Retraction status unknown', 'abstract only') instead of hiding caveats behind a single checkmark.",
+          "Pin 3 (Panel B): Aggregates per-source partial-support alerts ('2 sentences citing it: Partly supported')—the verification core extracted into the 8-tool MCP plugin."
         ],
-        tags: ["Over-Claim Audit", "Crossref / OpenAlex", "8-Tool MCP Core"]
+        tags: ["Two Test Projects", "Over-Claim Audit", "Crossref / OpenAlex"]
       }
     ];
 

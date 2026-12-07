@@ -142,7 +142,7 @@
       <span>Coventry, UK</span>
     </div>
     <ul>
-      <li><strong>Planned MSc Dissertation:</strong> Same-model controlled 3-arm benchmark comparing a raw agent runner, a heavy multi-step pipeline, and a thin verification plugin across knowledge-work tasks, evaluated with cross-family judges and human domain experts.</li>
+      <li><strong>Planned MSc Dissertation:</strong> Focused same-model controlled benchmark in one initial domain comparing native vendor/harness citations, a heavy multi-step pipeline, an automated thin verification plugin, and the plugin with selective human review—calibrated against cross-family LLM judges and human domain experts.</li>
     </ul>
   </div>
 
@@ -156,7 +156,7 @@
       <span>Durham, UK</span>
     </div>
     <ul>
-      <li><strong>Empirical Undergraduate Dissertation:</strong> <em>"Does Earnings Management Undermine ESG Performance? Evidence from Chinese Listed Firms"</em> (Supervisor: Jan Loughran). Analysed <strong>46,094 Chinese A-share firm-year observations (2010–2024)</strong> using two-way fixed effects panel regressions in <strong>Stata</strong> (Modified Jones discretionary accruals, alternative-proxy robustness checks, and external-monitoring heterogeneity analysis).</li>
+      <li><strong>Empirical Undergraduate Dissertation:</strong> <em>"Does Earnings Management Undermine ESG Performance? Evidence from Chinese Listed Firms"</em>. Analysed <strong>46,094 Chinese A-share firm-year observations (2010–2024)</strong> using two-way fixed effects panel regressions in <strong>Stata</strong> (Modified Jones discretionary accruals, alternative-proxy robustness checks, and external-monitoring heterogeneity analysis).</li>
       <li><strong>Relevant Coursework:</strong> Research Methods in Accounting, Assurance, Corporate Reporting, Financial Economics, Behavioural Finance, Corporate Finance, Management Accounting.</li>
     </ul>
   </div>
@@ -175,7 +175,7 @@
   <!-- Research Prototypes & Empirical Findings -->
   <h2>Research Prototypes &amp; Empirical Findings</h2>
   <div class="note-box">
-    <strong>Role &amp; Integrity Note:</strong> My formal training is in Accounting &amp; Finance rather than CS. I owned the problem framing, system architecture, safety invariants, failure analysis, and evaluation while directing AI coding tools (Codex and Claude Code) for implementation. ScholarOS was tested offline on past public and course prompts solely as an evaluation benchmark; no generated output was ever submitted.
+    <strong>Role &amp; Integrity Note:</strong> My formal training is in Accounting &amp; Finance rather than CS. I owned the problem framing, system architecture, safety invariants, failure analysis, and evaluation while directing AI coding tools (Codex and Claude Code) for implementation. ScholarOS was evaluated offline on self-written test briefs and one past course brief solely as a benchmark; no generated output was ever submitted.
   </div>
 
   <div class="entry">
@@ -189,7 +189,7 @@
     </div>
     <ul>
       <li><strong>Practitioner Friction &amp; Interaction Redesign:</strong> Informal field testing with one practising Chinese lawyer exposed friction around API keys, OCR setup, unread scans, and slow edit-hint flows—driving explicit per-page OCR visibility, 7 role-based case bots, and a locked base v1 + <strong>tick-box line-by-line diff</strong> with separate <em>Draft PDF</em> vs. <em>Confirm Final Export</em> controls.</li>
-      <li><strong>Safety, Privacy &amp; Grounding Invariants:</strong> Isolated local folder per matter with wipe control; SHA file-fingerprint check that automatically blocks stale or corrupted OCR extractions; licensed Alibaba Cloud FaRui retrieval cards that leave unreturned case numbers blank rather than guessing; and scoped one-time cross-case read approval cards (<em>Reject / Allow Once</em>) with hard blocks on unauthorized deletions, logins, or payments.</li>
+      <li><strong>Safety, Privacy &amp; Grounding Invariants:</strong> Isolated local folder per matter with wipe control; SHA file-fingerprint check that automatically blocks stale or corrupted file extractions; licensed Alibaba Cloud FaRui retrieval cards that leave unreturned case numbers blank rather than guessing; and scoped one-time cross-case read approval cards (<em>Reject / Allow Once</em>) with hard blocks on unauthorized deletions, logins, or payments.</li>
       <li><strong>Skill Governance Gate:</strong> Wrapped a library combining custom legal workflows and open-licensed third-party templates (<code>CC BY-NC-ND 4.0</code>) inside a cryptographic digest check and a <strong>lawyer sign-off release gate</strong> designed to block unreviewed skills from production use; replaced rigid 15-min timeouts with 8-min inactivity detection.</li>
     </ul>
   </div>
@@ -204,9 +204,9 @@
       <span class="entry-link"><a href="https://berry-yan.github.io/verifiable-agents#scholaros">Screenshots ↗</a></span>
     </div>
     <ul>
-      <li><strong>Zero Citation Fabrication vs. Bare Generation:</strong> Built a "read full PDF first" verification pipeline matching verbatim <code>[E#]</code> passages, decoupled Crossref/OpenAlex metadata and retraction flags, non-destructive revision proposal cards, and a hash-chained <strong>tamper-evident</strong> provenance log. Across 15 test reports (320 cited sources), deterministic verification yielded <strong>0/320 fabricated citations</strong>, vs. <strong>12/21 (57%)</strong> fabricated studies by bare DeepSeek on a systematic medical review benchmark.</li>
-      <li><strong>Fluency/Quality vs. Verifiability Trade-Off:</strong> In <strong>12/12 blind pairwise comparisons</strong> (law &amp; agriculture test briefs), a frontier model with web search scored ~10 marks higher than the rigid multi-step pipeline (~15 min vs. ~3 hr), because strict rules blocked primary case/commercial sources. Auditing its law draft exposed hidden integrity failures missed by blind graders: <strong>9/27 cited sources never read in full text</strong> (8/16 academic sources read by abstract/summary only), <strong>1 invented article number</strong>, 1 page error, and 9 over-claimed sentences—motivating refactoring into a thin <strong>8-tool MCP verification plugin</strong>.</li>
-      <li><strong>Passage-Boundary Misreadings &amp; Empirical Discipline:</strong> Auditing 142 excerpts across rounds 19–21 showed <strong>43 began or ended mid-sentence</strong>, causing <strong>9/15 source misreadings</strong>; switching to whole-sentence passages with marked non-citable neighbour context cut mid-sentence endings from <strong>2,028 → 590</strong> and post-abbreviation breaks from <strong>969 → 0</strong>. Tested an experimental internal AI-text detector, measured near-random accuracy (<strong>AUC 0.39–0.47</strong>), and removed it.</li>
+      <li><strong>Zero Citation Fabrication by Construction:</strong> Built a "read full PDF first" verification pipeline combining deterministic code checks (verbatim <code>[E#]</code> matching, Crossref/OpenAlex lookups, export locks, tamper-evident hash-chained logs) with model-assisted over-claim auditing. Across 15 test reports (320 cited sources), blocking unregistered citations yielded <strong>0/320 fabricated citations by construction</strong>, vs. <strong>12/21 (57%)</strong> fabricated studies by bare DeepSeek on a medical review benchmark.</li>
+      <li><strong>Fluency/Quality vs. Verifiability Trade-Off:</strong> In <strong>12/12 blind pairwise comparisons (LLM judges)</strong> across law &amp; agriculture test briefs, a frontier model with web search scored ~10 marks higher than the rigid multi-step pipeline (~15 min vs. ~3 hr), because strict rules blocked primary case/commercial sources. Auditing its law draft exposed hidden integrity failures missed by blind LLM graders: <strong>9/27 cited sources never read in full text</strong> (8/16 academic sources read by abstract/summary only), <strong>1 invented article number</strong>, 1 page error, and 9 over-claimed sentences—motivating refactoring into a thin <strong>8-tool MCP verification plugin</strong>.</li>
+      <li><strong>Passage-Boundary Misreadings:</strong> Auditing 142 excerpts across rounds 19–21 showed <strong>43 began or ended mid-sentence</strong>, causing <strong>9/15 source misreadings</strong>; switching to whole-sentence passages with marked non-citable neighbour context cut mid-sentence endings from <strong>2,028 → 590</strong> and post-abbreviation breaks from <strong>969 → 0</strong>.</li>
     </ul>
   </div>
 
@@ -266,7 +266,7 @@
   <!-- Referees -->
   <h2>Academic Referees</h2>
   <p style="font-size: 8.55pt; color: #374151;">
-    Available upon request (Jan Loughran, BSc Dissertation Supervisor, Durham University Business School; University of Warwick WMG Module / MSc Dissertation Supervisor).
+    Available upon request (BSc Dissertation Supervisor, Durham University Business School; MSc Academic Tutor, WMG, University of Warwick).
   </p>
 
 </body>
